@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mexico City 2026 · Katz Family Trip</title>
+<meta name="description" content="Katz family trip to Mexico City, December 19–24, 2026. Day by day.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌮</text></svg>">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+  --line:rgba(0,0,0,.08); --blue:#0071e3; --blue-ink:#0066cc; --green:#1d8f3a; --amber:#b25000; --amber-bg:#fff4e5;
+  --pink:#e3006d; --now:#0071e3; --radius:22px; --shadow:0 4px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#000; --bg2:#101012; --card:#1c1c1e; --ink:#f5f5f7; --ink2:#a1a1a6; --ink3:#8e8e93;
+    --line:rgba(255,255,255,.12); --blue:#2997ff; --blue-ink:#2997ff; --green:#30d158; --amber:#ffb340; --amber-bg:#3a2a10; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.nav{background:rgba(22,22,23,.72)}}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:12px;padding:5px 11px;border-radius:980px;color:var(--ink);background:transparent;border:1px solid var(--line);white-space:nowrap}
+.chip:hover{text-decoration:none;background:var(--bg2)}
+.chip.today{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.past{opacity:.45}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:64px 0 28px;background:var(--bg)}
+.eyebrow{font-size:21px;font-weight:600;color:var(--pink);margin:0 0 6px;letter-spacing:.004em}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0}
+.hero .sub{font-size:clamp(19px,2.6vw,28px);color:var(--ink2);font-weight:500;margin:10px auto 0;max-width:720px;line-height:1.2;letter-spacing:-.02em}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px;border-radius:980px;background:var(--bg2);font-size:15px;font-weight:500}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(48,209,88,.2)}
+.glance{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-top:18px;color:var(--ink2);font-size:14px}
+.glance b{color:var(--ink);font-weight:600}
+
+/* ---------- currency box ---------- */
+.fx{margin:26px auto 0;max-width:760px;background:var(--bg2);border-radius:28px;padding:26px 26px 22px;text-align:left}
+.fx-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.fx-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.fx-big{font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.fx-big .eq{color:var(--ink3);font-weight:500;margin:0 .18em}
+.fx-big .mx{background:linear-gradient(90deg,#1d8f3a,#e3006d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-rule{font-size:14px;color:var(--ink2);margin-top:4px}
+.fx-rate{font-size:13px;color:var(--ink3);text-align:right}
+.fx-rate .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.fx-rate .live.stale{background:var(--amber)}
+.fx-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:18px}
+.fx-field{background:var(--card);border-radius:16px;padding:10px 14px;border:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.fx-field:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.18)}
+.fx-field span{font-size:13px;font-weight:600;color:var(--ink3);flex:none}
+.fx-field input{border:0;outline:0;background:transparent;font:inherit;font-size:26px;font-weight:600;letter-spacing:-.03em;width:100%;min-width:0;color:var(--ink)}
+.fx-swap{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px}
+.fx-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fx-quick button{border:0;background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.fx-quick button b{font-weight:600}
+.fx-quick button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+
+/* ---------- hero video ---------- */
+.hero-media{max-width:980px;margin:34px auto 0;padding:0 22px}
+
+/* ---------- now/next bar ---------- */
+.nownext{display:none;position:sticky;top:52px;z-index:40;background:var(--now);color:#fff;font-size:14px}
+.nownext.on{display:block}
+.nownext .wrap{display:flex;gap:16px;align-items:center;min-height:42px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.nownext b{font-weight:600}
+.nownext a{color:#fff;text-decoration:underline}
+
+/* ---------- days ---------- */
+section.day{padding:72px 0 24px;scroll-margin-top:60px}
+section.day:nth-of-type(even){background:var(--bg2)}
+section.day:nth-of-type(even) .item{background:var(--card)}
+.day-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:28px}
+.day-kicker{font-size:15px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:10px;align-items:center}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:980px;background:var(--blue);color:#fff}
+.badge.next{background:var(--ink);color:var(--bg)}
+.day h2{font-size:clamp(34px,5.5vw,56px);line-height:1.07;font-weight:700;letter-spacing:-.04em;margin:6px 0 0}
+.day h2 small{display:block;font-size:.5em;color:var(--ink2);font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.wx{font-size:15px;color:var(--ink2);text-align:right;white-space:nowrap}
+.wx b{font-size:28px;color:var(--ink);font-weight:600;letter-spacing:-.03em;display:block}
+.day-video{margin:0 0 30px}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.item{display:grid;grid-template-columns:132px 1fr;gap:4px 22px;padding:18px 20px;border-radius:18px;margin-bottom:10px;background:var(--bg2);position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.item.minor{padding-top:10px;padding-bottom:10px;background:transparent!important}
+.item.minor .what h3{font-size:16px;font-weight:500;color:var(--ink2)}
+.item.minor .when .t{font-size:16px;color:var(--ink2)}
+.item.done{opacity:.42}
+.item.now{box-shadow:0 0 0 2px var(--now),var(--shadow);opacity:1}
+.item.now::before{content:"NOW";position:absolute;top:-9px;left:18px;font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--now);color:#fff;border-radius:980px;padding:3px 8px}
+.item.upnext::before{content:"UP NEXT";position:absolute;top:-9px;left:18px;font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--ink);color:var(--bg);border-radius:980px;padding:3px 8px}
+.when{font-variant-numeric:tabular-nums}
+.when .t{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.when .t .to{color:var(--ink3);font-weight:500}
+.when .tz{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--amber);background:var(--amber-bg);border-radius:6px;padding:2px 6px;margin-top:4px}
+.what h3{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.what .host{font-size:14px;color:var(--ink2);margin-top:2px}
+.what .note{font-size:15px;color:var(--ink2);margin-top:4px}
+.verify{display:inline-flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:13px;color:var(--amber);background:var(--amber-bg);padding:6px 10px;border-radius:10px;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:7px 14px;border-radius:980px;border:0;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none!important;font-weight:500}
+.btn.ghost{background:transparent;color:var(--blue-ink);box-shadow:inset 0 0 0 1px currentColor}
+.btn:hover{filter:brightness(1.08)}
+details.more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.more summary{cursor:pointer;font-size:14px;color:var(--blue-ink);list-style:none;font-weight:500}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ›";display:inline-block;transition:transform .2s}
+details.more[open] summary::after{transform:rotate(90deg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;margin-top:12px}
+.facts div{font-size:15px}
+.facts h4{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
+.facts ul{margin:0;padding-left:18px}
+.embed{margin-top:14px;border-radius:16px;overflow:hidden;background:#000;position:relative}
+.embed iframe{display:block;width:100%;border:0}
+.map iframe{height:300px;background:var(--bg2)}
+
+/* lite youtube */
+.yt{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:1;transition:transform .2s}
+.yt:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+.yt .play::before{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1d1d1f;margin-left:5px}
+.yt .cap{position:absolute;left:18px;right:18px;bottom:14px;color:#fff;text-align:left;z-index:1;font-size:15px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.yt .cap small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.yt-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+
+/* info sections */
+section.info{padding:72px 0;background:var(--bg)}
+section.info h2,.archive h2{font-size:clamp(32px,5vw,48px);font-weight:700;letter-spacing:-.04em;margin:0 0 24px;line-height:1.08}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--bg2);border-radius:var(--radius);padding:24px}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+.card p{margin:4px 0;color:var(--ink2);font-size:15px}
+.card .big{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin:4px 0}
+.phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.phrase{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg2);border-radius:16px;padding:14px 16px;border:0;text-align:left;cursor:pointer;width:100%}
+.phrase:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.phrase b{display:block;font-size:17px;letter-spacing:-.01em}
+.phrase span{font-size:13px;color:var(--ink2)}
+.phrase i{font-style:normal;font-size:20px}
+
+/* archive */
+.archive{padding:72px 0 40px;background:var(--bg2);border-top:1px solid var(--line)}
+.archive .empty{color:var(--ink2)}
+.archive details.aday{background:var(--card);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.archive details.aday > summary{cursor:pointer;padding:18px 22px;font-size:19px;font-weight:600;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.archive details.aday > summary::-webkit-details-marker{display:none}
+.archive details.aday > summary span{color:var(--ink3);font-weight:500;font-size:15px}
+.archive details.aday > div{padding:0 14px 14px}
+.archive section.day{padding:0;background:transparent!important}
+.archive .day-head{display:none}
+.archive .item{background:var(--bg2)!important}
+.archive .item.done{opacity:1}
+
+/* modal sheet */
+.sheet{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.sheet.on{display:flex}
+.sheet .panel{background:var(--card);width:min(920px,100%);height:min(88vh,900px);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:760px){.sheet{align-items:center}.sheet .panel{border-radius:22px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:12px}
+.sheet header h3{margin:0;font-size:17px}
+.sheet header .x{border:0;background:var(--bg2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}
+.sheet .body{flex:1;overflow:auto}
+.sheet .body iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.sheet .fallback{padding:40px 28px;text-align:center}
+.sheet .fallback p{color:var(--ink2);max-width:480px;margin:10px auto 22px}
+
+footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .item{grid-template-columns:1fr;padding:16px}
+  .when .t{font-size:17px}
+  .fx{padding:20px 18px;border-radius:22px}
+  .fx-conv{grid-template-columns:1fr}
+  .fx-swap{justify-self:center;transform:rotate(90deg)}
+  .fx-rate{text-align:left}
+  .wx{text-align:left}
+  .brand{display:none}
+}
+@media print{.nav,.nownext,.fx,.hero-media,.day-video,.yt-row,.actions,.archive,.sheet{display:none!important}.reveal{opacity:1;transform:none}section.day{padding:20px 0;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Days">
+  <div class="wrap">
+    <div class="brand">Mexico City ’26</div>
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+<div class="nownext" id="nownext"><div class="wrap" id="nownextInner"></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Katz Family Trip</p>
+    <h1>Mexico City.</h1>
+    <p class="sub">December 19–24, 2026. Six days of lucha libre, churros, markets, Frida and Ballet Folklórico.</p>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Loading…</span></div>
+    <div class="glance">
+      <span>Mexico City <b id="clockMX">--:--</b></span>
+      <span>Los Angeles <b id="clockLA">--:--</b></span>
+      <span>Right now <b id="wxNow">—</b></span>
+    </div>
+
+    <!-- Currency converter -->
+    <div class="fx" id="fx" aria-label="Currency converter">
+      <div class="fx-top">
+        <div>
+          <div class="fx-label">Mental shortcut</div>
+          <div class="fx-big"><span>$5</span><span class="eq">=</span><span class="mx" id="fxFive">— pesos</span></div>
+          <div class="fx-rule" id="fxRule">Loading today’s rate…</div>
+        </div>
+        <div class="fx-rate" id="fxRate"><span class="live"></span>Fetching rate…</div>
+      </div>
+      <div class="fx-conv">
+        <label class="fx-field"><span>USD $</span><input id="fxUsd" inputmode="decimal" value="20" aria-label="US dollars"></label>
+        <button class="fx-swap" id="fxSwap" type="button" aria-label="Clear and swap">⇄</button>
+        <label class="fx-field"><span>MXN $</span><input id="fxMxn" inputmode="decimal" aria-label="Mexican pesos"></label>
+      </div>
+      <div class="fx-quick" id="fxQuick"></div>
+    </div>
+  </div>
+  <div class="hero-media" id="heroVideo"></div>
+</header>
+
+<main id="days"></main>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <h2 class="reveal">Flights &amp; hotel.</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <p class="fx-label">Outbound · Sat Dec 19</p>
+        <h3>AA 2546 · LAX → MEX</h3>
+        <p class="big">8:00 AM <span style="color:var(--ink3);font-weight:500">→</span> 1:44 PM</p>
+        <p>Departs 8:00 AM PT, arrives 1:44 PM Mexico City time, Terminal 1 · 3h 44m</p>
+        <div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.flightaware.com/live/flight/AAL2546">Track flight ↗</a></div>
+      </div>
+      <div class="card reveal">
+        <p class="fx-label">Return · Thu Dec 24</p>
+        <h3>AA 2547 · MEX → LAX</h3>
+        <p class="big">5:00 PM <span style="color:var(--ink3);font-weight:500">→</span> 7:17 PM</p>
+        <p>Departs 5:00 PM Mexico City time from Terminal 1, arrives 7:17 PM PT at Tom Bradley International · 4h 17m</p>
+        <p class="verify">⚠︎ Verify before travel: another note lists a 4:03 PM departure.</p>
+        <div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.flightaware.com/live/flight/AAL2547">Track flight ↗</a></div>
+      </div>
+      <div class="card reveal">
+        <p class="fx-label">Both flights</p>
+        <h3>Economy · Boeing 737 MAX</h3>
+        <p><b>No checked bags included.</b> 2 cabin bags per passenger.</p>
+        <p>Booked through Arya Travel. Seven travelers.</p>
+      </div>
+      <div class="card reveal" id="hotelCard">
+        <p class="fx-label">Hotel · Dec 19–24</p>
+        <h3>Le Méridien Mexico City Reforma</h3>
+        <p>Av. Paseo de la Reforma 69, Col. Tabacalera, 06030</p>
+        <p><a href="tel:+525550613000">+52 55 5061 3000</a></p>
+        <p>Complimentary buffet breakfast daily, 6:00–9:00 AM. Photo ID and a card needed at check-in.</p>
+        <div class="actions" id="hotelActions"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="reveal">Say it like a local.</h2>
+    <p class="reveal" style="color:var(--ink2);margin-top:-12px">Tap a phrase to hear it.</p>
+    <div class="phrases" id="phrases"></div>
+    <div class="cards" style="margin-top:28px">
+      <div class="card reveal"><h3>Tipping</h3><p>10–15% at restaurants (<i>propina</i>). Check the bill first: some places add “servicio” already. Round up for Uber drivers or leave a tip in the app.</p></div>
+      <div class="card reveal"><h3>Cash</h3><p>Carry pesos for markets, street tacos, lucha masks and tips. Cards work in most restaurants and shops.</p></div>
+      <div class="card reveal"><h3>Altitude</h3><p>Mexico City sits at 7,350 ft. Drink lots of water on day one and take the first walk easy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="archive" id="archive">
+  <div class="wrap">
+    <h2>Archive.</h2>
+    <div id="archiveList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    All times are Mexico City time unless marked <b>PT</b> (Los Angeles). Today’s plan moves to the top at midnight, Mexico City time; finished days move to the Archive.<br>
+    Exchange rate: open.er-api.com / Frankfurter · Weather: Open-Meteo · Videos: YouTube.
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="panel">
+    <header><h3 id="sheetTitle">Menu</h3><div style="display:flex;gap:8px;align-items:center"><a class="btn ghost" id="sheetOpen" target="_blank" rel="noopener">Open in new tab ↗</a><button class="x" id="sheetClose" aria-label="Close">✕</button></div></header>
+    <div class="body" id="sheetBody"></div>
+  </div>
+</div>
+
+<noscript><p style="text-align:center;padding:20px">This page needs JavaScript to show the itinerary.</p></noscript>
+
+<script>
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const TZ = 'America/Mexico_City';
+const HOTEL = 'Le Méridien Mexico City Reforma, Paseo de la Reforma 69, Ciudad de México';
+
+/* Restaurants & venues with menus. iframe:true = the menu site allows embedding. */
+const MENUS = {
+  cafenin:{name:'Café Nin', short:'Café Nin', cuisine:'All-day café & bakery', url:'https://www.instagram.com/cafe_nin/', kind:'site', button:'Instagram', iframe:false,
+    blurb:'Elena Reygadas’s café in an old Juárez house, built for lingering over breakfast or lunch with Panadería Rosetta’s breads and pastries. No menu online; Instagram shows the dishes.', address:'Havre 73, Col. Juárez'},
+  petitroquefort:{name:'Petit Roquefort', short:'Petit Roquefort', cuisine:'Breakfast, brunch & coffee', url:'https://www.petitroquefort.com/', iframe:false,
+    blurb:'A small breakfast-and-coffee spot inside Bazar Fusión: chilaquiles, enfrijoladas and open sandwiches at any hour.', address:'Londres 37, Col. Juárez (inside Bazar Fusión)'},
+  balcon:{name:'Balcón del Zócalo', cuisine:'Contemporary Mexican', url:'https://balcondelzocalo.com/seleccion-del-chef/', iframe:true,
+    blurb:'Rooftop dining room at Hotel Zócalo Central looking straight onto the Cathedral and the square.', address:'Av. 5 de Mayo 61, Centro Histórico'},
+  enzu:{name:'Enzu Restaurante y Bar', short:'Food', cuisine:'Japanese · robata & omakase', url:'https://so-hotels.com/wp-content/uploads/sites/19/2026/09/so_mexicocityreforma_enzu_food-menu.pdf', iframe:true,
+    blurb:'Japanese restaurant and bar inside the SO/ Mexico City Reforma hotel, built around a robata grill and a small omakase counter.', address:'SO/ Mexico City Reforma, Paseo de la Reforma 355, Cuauhtémoc'},
+  enzudrinks:{name:'Enzu · Drinks', short:'Drinks', button:'Menu', cuisine:'Cocktails & sake', url:'https://so-hotels.com/wp-content/uploads/sites/19/2026/09/so_mexicocityreforma_enzu_drinks-menu.pdf', iframe:true},
+  rosetta:{name:'Panadería Rosetta', cuisine:'Sourdough bakery', url:'https://www.panaderiarosetta.mx/menu', iframe:false,
+    blurb:'Elena Reygadas’s much-loved bakery: the guava roll, conchas and slow-fermented loaves. Go early, before the favourites sell out.', address:'Colima 179, Roma Norte'},
+  lardo:{name:'Lardo', cuisine:'Mediterranean-leaning, plates to share', url:'https://lardo.com.mx/menu.html', image:'https://lardo.com.mx/img/menu-lardo.jpg', iframe:false,
+    blurb:'Reygadas’s relaxed Condesa restaurant with a wood oven and comforting plates to share.', address:'Agustín Melgar 6, Condesa'},
+  lingling:{name:'Ling Ling', cuisine:'Asian fusion · dim sum, robata, sushi', url:'https://linglingmexico.hakkasangroup.com/en/menu/', iframe:true,
+    blurb:'Hakkasan Group’s izakaya-style restaurant on the 56th floor, with sweeping city views.', address:'Paseo de la Reforma 509, floor 56'},
+  frida:{name:'Museo Frida Kahlo · Casa Azul', button:'Museum site', kind:'site', url:'https://www.museofridakahlo.org.mx/', iframe:true},
+  ballet:{name:'Ballet Folklórico · Navidades en México', button:'About the show', kind:'site', url:'https://balletfolkloricodemexico.com.mx/navidades-en-mexico-ballet-folklorico/', iframe:true},
+  coliseo:{name:'Arena Coliseo · CMLL', button:'Arena Coliseo', kind:'site', url:'https://cmll.com/arenas/arena-coliseo', iframe:false,
+    blurb:'The historic lucha libre arena in the Centro Histórico, nicknamed “El Embudo” (the funnel) for its steep seating.', address:'Perú 77, Centro Histórico'},
+  bazar:{name:'Bazar Fusión', button:'Bazar Fusión site', kind:'site', url:'https://www.bazarfusion.com.mx/', iframe:false,
+    blurb:'A design market of Mexican makers: clothing, jewelry and home goods, with extra outdoor vendors on weekends.', address:'Londres 37, Col. Juárez'}
+};
+/* YouTube videos — every ID checked against YouTube's oEmbed (exists and allows embedding). */
+const VIDEOS = {
+  hero:   {id:'Hm3ykyCmPjk', title:'How to really see Mexico City', channel:'Lonely Planet'},
+  lucha:  {id:'f8ULjcqldYE', title:'Lucha libre at Arena Coliseo', channel:'Once Upon a Globe'},
+  churros:{id:'mOjTQowiNLk', title:'How churros are made in Mexico', channel:'Anything Really'},
+  markets:{id:'T-Cx_wpg45c', title:'Inside La Merced, Sonora & San Juan markets', channel:'Akbar Maliki'},
+  flag:   {id:'PZHUi4fSU1g', title:'The 6:00 PM flag lowering in the Zócalo', channel:'Alex McCormick'},
+  lights: {id:'JcVygT26k6o', title:'Christmas lights in the Zócalo (Spanish)', channel:'El Heraldo de México'},
+  frida:  {id:'0V1AQ2N9Jbo', title:'A visit to Frida Kahlo’s Casa Azul, Coyoacán', channel:'Alice and Greg'},
+  roma:   {id:'j5igukL6e34', title:'La Condesa and Roma: travel guide', channel:'Vlogzilla Travel'},
+  ballet: {id:'5NXjksA7qfw', title:'Navidades en México: Ballet Folklórico (Spanish)', channel:'Auditorio Telmex'},
+  posadas:{id:'Eqw2sLSTaoQ', title:'Las Posadas: a Mexican Christmas tradition', channel:'Mestizo'}
+};
+
+const DAYS = [
+ { date:'2026-12-19', weekday:'Saturday', title:'Arrival & Lucha Libre', video:'lucha', items:[
+   {s:'04:15', tz:'PT', title:'Car pick-up to LAX', note:'Leona, Stacy, Bailey, Ben and Paul'},
+   {s:'04:30', tz:'PT', title:'Jody and Joel Uber to LAX'},
+   {s:'05:00', tz:'PT', title:'Arrive at LAX for check-in', place:'LAX Terminal 4, Los Angeles'},
+   {s:'08:00', tz:'PT', title:'Depart LAX · American Airlines AA 2546', note:'3h 44m flight', track:'AAL2546'},
+   {s:'13:44', title:'Arrive Mexico City International Airport (MEX), Terminal 1', place:'Aeropuerto Internacional de la Ciudad de México Terminal 1'},
+   {s:'14:00', e:'17:00', title:'Immigration, luggage and car service to the hotel', note:'Car booked through the hotel concierge; driver meeting details TBD. Allow at least 1 hour for the drive.'},
+   {s:'16:30', title:'Check in at Le Méridien and drop off bags', place:HOTEL},
+   {s:'17:25', title:'Meet in lobby', minor:true},
+   {s:'17:30', title:'Depart hotel for the Lucha Libre meeting point', minor:true},
+   {s:'18:00', e:'21:00', title:'Lucha, Tacos & Beer = Best Night Ever', host:'Hosted by El Taco Club · Airbnb Experience', place:'Calle Orizaba 156, Roma Norte, 06700 Ciudad de México',
+     facts:{
+       'Meeting point':'Calle Orizaba 156, Roma Norte. Check the Airbnb messages on the day for the exact spot.',
+       'Highlights':['A cold beer or mezcal and an intro to lucha libre and its masks','Walk to a local taquería for tacos','Stroll to Arena Coliseo for about 2 hours of live lucha libre (show starts 7:30 PM)'],
+       'Included':'Arena tickets, full meal, specialty drinks and keepsakes',
+       'Good to know':'Light activity. No large cameras in the arena. Bring pesos for souvenirs like luchador masks.'
+     }, menu:'coliseo'},
+   {s:'21:30', title:'Uber or walk back to the hotel', minor:true}
+ ]},
+ { date:'2026-12-20', weekday:'Sunday', title:'Bazar Fusión & Churro Making Class', video:'churros', items:[
+   {s:'06:00', e:'09:00', title:'Complimentary buffet breakfast at the hotel', minor:true},
+   {s:'10:10', title:'Meet in lobby (if walking)', minor:true},
+   {s:'10:15', title:'Depart hotel on foot (about 30 minutes)', minor:true, walk:'Bazar Fusión, Londres 37, Juárez, Ciudad de México'},
+   {s:'10:40', title:'Meet in lobby (if taking Uber)', minor:true},
+   {s:'10:45', title:'Depart hotel by Uber (about 8 minutes) to Bazar Fusión', minor:true},
+   {s:'11:00', e:'13:40', title:'Shopping at Bazar Fusión', note:'Mexican designers (clothing, jewelry, home goods) plus weekend outdoor vendors.', place:'Bazar Fusión, Londres 37, Juárez, 06600 Ciudad de México', menu:'bazar'},
+   {s:'12:05', e:'12:55', title:'Optional sit-down lunch or coffee', note:'Café Nin (Havre 73, a flat 4-minute walk; busy on Sundays, so put your name in early) or Petit Roquefort inside Bazar Fusión.', place:'Café Nin, Havre 73, Juárez, Ciudad de México', menus:['cafenin','petitroquefort']},
+   {s:'14:00', e:'15:30', title:'Make Authentic Churros with a Master Churrero', host:'Hosted by Eduardo & Alejandro · Airbnb Experience', place:'Bruselas 7, Juárez, Ciudad de México',
+     facts:{
+       'Meeting point':'In front of Bruselas 7, Local A, Col. Juárez, next to Plaza Giordano Bruno. A flat 5-minute walk from Café Nin.',
+       'Highlights':['Churro history with a master churrero','Watch vegan dough become fresh cinnamon-sugar churros','Taste them hot','Step behind the counter and make your own'],
+       'Included':'Churros (drinks not included)',
+       'Good to know':'Beginner level. 3rd floor, stairs only, no elevator.'
+     }},
+   {s:'16:00', e:'18:00', title:'Siesta and downtime at the hotel'},
+   {s:'18:25', title:'Meet in lobby', minor:true},
+   {s:'18:30', title:'Depart hotel', minor:true},
+   {s:'19:00', title:'Sunday dinner', note:'Restaurant TBD.'}
+ ]},
+ { date:'2026-12-21', weekday:'Monday', title:'Market Food Tour & Zócalo', video:'markets', items:[
+   {s:'06:00', e:'08:30', title:'Breakfast at the hotel', minor:true},
+   {s:'08:55', title:'Meet in lobby', minor:true},
+   {s:'09:00', title:'Depart hotel', minor:true},
+   {s:'10:00', e:'14:00', title:'Taste Through Mexico City’s Three Iconic Markets', host:'Hosted by Trippers Mx · Airbnb Experience', place:'Museo de la Ciudad de México, José María Pino Suárez 30, Centro Histórico, Ciudad de México', whatsapp:'5216861184871',
+     facts:{
+       'Meeting point':'Main door of the Museo de la Ciudad de México, José María Pino Suárez 30. They wait 15 minutes at most, then leave by public transit.',
+       'Highlights':['Public transit to La Merced for a classic Mexican breakfast, tacos, and chile, fruit and spice stalls','Street tacos at La Meche (vegetarian options)','Sonora Market: herbs and local traditions','San Juan Market: regional snacks (grasshoppers if you’re curious) and a guided mezcal tasting'],
+       'Included':'Full meal, specialty drinks and transit fares',
+       'Good to know':'Light activity. Allow extra time for traffic.'
+     }},
+   {s:'14:00', title:'Travel back to the hotel · afternoon break'},
+   {s:'16:55', title:'Meet in lobby', minor:true},
+   {s:'17:00', title:'Walk to Balcón del Zócalo (25–30 minutes, 1.4 miles)', note:'East on Paseo de la Reforma to Alameda Central, straight down Av. Juárez past Palacio de Bellas Artes, then the pedestrian-only Av. Francisco I. Madero. Faster than Uber at rush hour.', walk:'Balcón del Zócalo, Avenida 5 de Mayo 61, Centro Histórico, Ciudad de México'},
+   {s:'17:45', title:'Dinner on the rooftop at Balcón del Zócalo', note:'Catch the 6:00 PM flag-lowering ceremony and the sunset.', place:'Balcón del Zócalo, Avenida 5 de Mayo 61, Centro Histórico, Ciudad de México', menu:'balcon', video2:'flag'},
+   {s:'20:00', title:'Zócalo · Festival Luces de Invierno', note:'Light tunnel, illuminated trees and free concerts in Plaza de la Constitución. Walk or Uber back afterward.', place:'Zócalo, Plaza de la Constitución, Centro, Ciudad de México', video2:'lights'}
+ ]},
+ { date:'2026-12-22', weekday:'Tuesday', title:'Frida Kahlo & Coyoacán Food Walk & Spa', video:'frida', items:[
+   {s:'06:00', e:'09:00', title:'Breakfast at the hotel', minor:true},
+   {s:'08:25', title:'Meet in lobby', minor:true},
+   {s:'08:30', title:'Depart hotel by Uber', minor:true, note:'Check the Uber destination is in Coyoacán.'},
+   {s:'09:30', e:'13:30', title:'Frida Kahlo VIP: Frida Kahlo & Coyoacán Food Walk', host:'Hosted by Frida VIP / El Taco Club · GetYourGuide · arrive by 9:20 AM', note:'Meet at Merendero Las Lupitas, a family-run Coyoacán spot since 1959 known for northern-Mexican comfort food and cinnamon atole.', place:'Merendero Las Lupitas, Jardín Santa Catarina 4, Coyoacán, Ciudad de México',
+     facts:{
+       'Meeting point':'Merendero Las Lupitas, Jardín Santa Catarina 4, Coyoacán (the restaurant at #4). Meet here, not at the museum. They wait 10 minutes at most.',
+       'Highlights':['3-hour English-only walk through Coyoacán’s landmarks, parks and street art','Local snacks: churros, tostadas and aguas frescas','Group entry to the Frida Kahlo Museum (about 3h 15m after the start) to explore at your own pace'],
+       'Included':'Museum admission, the guided walk and market snacks',
+       'Ends at':'Frida Kahlo Museum, Londres 247, Del Carmen, Coyoacán',
+       'Good to know':'Comfortable shoes for cobblestones, sun protection and cash for extras. No large backpacks in the museum (no cloakroom). Contact by email: fridakahlovip@eltaco.club (phones not monitored).'
+     }, menu2:'frida'},
+   {s:'13:30', title:'Return to the hotel'},
+   {s:'14:30', title:'Siesta and free time'},
+   {s:'18:10', title:'Meet in lobby', minor:true},
+   {s:'18:15', title:'Depart hotel', minor:true},
+   {s:'18:45', title:'Dinner at Enzu Restaurante y Bar', note:'Japanese: robata grill and omakase counter, inside the SO/ hotel at Paseo de la Reforma 355, a short ride up Reforma.', menus:['enzu','enzudrinks'], place:'Enzu, SO/ Mexico City Reforma, Paseo de la Reforma 355, Cuauhtémoc, Ciudad de México'},
+   {s:null, label:'After dinner', title:'Neighborhood Las Posadas processions', note:'To be confirmed.', video2:'posadas'}
+ ]},
+ { date:'2026-12-23', weekday:'Wednesday', title:'Roma Norte, Condesa, Ling Ling & Ballet Folklórico', video:'roma', items:[
+   {s:'06:00', e:'09:00', title:'Breakfast at the hotel', minor:true},
+   {s:'10:10', title:'Meet in lobby', minor:true},
+   {s:'10:15', title:'Depart hotel by Uber to Calle Colima / Panadería Rosetta', note:'A morning of shopping and exploring Roma and Condesa.', minor:true},
+   {s:'10:30', title:'Panadería Rosetta', note:'Coffee and a warm rol de guayaba, then cross the street to browse 180º Shop (Colima 180).', place:'Panadería Rosetta, Colima 179, Roma Norte, Ciudad de México', menu:'rosetta'},
+   {s:'11:00', title:'Stroll west through Roma Norte', note:'Along Calle Colima and Calle Tabasco. Stops: ZII ROPA (Tabasco 61) and Kloer Boutique (Colima 370).', place:'Calle Colima 370, Roma Norte, Ciudad de México'},
+   {s:'12:00', display:'12:00 or 1:00 PM', title:'Lunch / brunch at Lardo', note:'Agustín Melgar 6 / Mazatlán 5, Condesa. Booked on OpenTable.', verify:'Check whether the reservation is 12:00 PM or 1:00 PM.', place:'Lardo, Agustín Melgar 6, Condesa, Ciudad de México', menu:'lardo'},
+   {s:'14:30', title:'Stroll Parque México and Avenida Amsterdam', note:'Then back to the hotel to get ready.', place:'Parque México, Condesa, Ciudad de México'},
+   {s:'16:15', title:'Meet in lobby', minor:true},
+   {s:'16:20', title:'Depart hotel for dinner', minor:true},
+   {s:'17:00', title:'Dinner at Ling Ling', note:'Asian fusion on floor 56, Paseo de la Reforma 509. Booked through the concierge.', place:'Ling Ling, Paseo de la Reforma 509, Cuauhtémoc, Ciudad de México', menu:'lingling'},
+   {s:'18:40', title:'Ballet Folklórico de México de Amalia Hernández · Navidades en México', note:'General A seating, booked through the hotel concierge.', verify:'Confirm the venue with the concierge. The company’s site says Navidades en México is staged at Castillo de Chapultepec.', menu:'ballet',
+     facts:{'Highlights':['Seasonal Christmas production of traditional Mexican folkloric dance and music','The Annunciation, a living nativity (nacimiento viviente) and the Three Kings (Reyes Magos)']}, video2:'ballet'}
+ ]},
+ { date:'2026-12-24', weekday:'Thursday', title:'Departure', video:null, items:[
+   {s:'06:00', e:'09:00', title:'Breakfast at the hotel', minor:true},
+   {s:'09:00', e:'12:00', title:'Free time and hotel check-out', note:'Check out by 12:00 PM.'},
+   {s:'11:45', e:'12:30', title:'Transit to Mexico City Airport (MEX)'},
+   {s:'13:30', title:'Airport check-in, Terminal 1', place:'Aeropuerto Internacional de la Ciudad de México Terminal 1'},
+   {s:'17:00', title:'Depart MEX · American Airlines AA 2547', note:'4h 17m flight.', verify:'Verify the departure time before travel: another note lists 4:03 PM.', track:'AAL2547'},
+   {s:'19:17', tz:'PT', title:'Arrive LAX, Tom Bradley International Terminal', note:'Car pick-up home. Feliz Navidad.'}
+ ]}
+];
+
+const PHRASES = [
+  ['La cuenta, por favor','The check, please'],
+  ['¿Cuánto cuesta?','How much is it?'],
+  ['Sin picante, por favor','Not spicy, please'],
+  ['Una mesa para siete','A table for seven'],
+  ['¿Dónde está el baño?','Where is the restroom?'],
+  ['Muchas gracias','Thank you very much'],
+  ['¡Qué rico!','Delicious!'],
+  ['¡Feliz Navidad!','Merry Christmas!']
+];
+
+/* =====================================================================
+   TIME (Mexico City). ?date=YYYY-MM-DD&time=HH:MM overrides for previews.
+   ===================================================================== */
+const qs = new URLSearchParams(location.search);
+function cdmxNow(){
+  if (qs.get('date')) {
+    const [h,m] = (qs.get('time')||'12:00').split(':').map(Number);
+    return {date:qs.get('date'), mins:h*60+m};
+  }
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {date:`${p.year}-${p.month}-${p.day}`, mins:(+p.hour)*60+(+p.minute)};
+}
+const toMin = s => { const [h,m]=s.split(':').map(Number); return h*60+m; };
+/* PT is 2 hours behind Mexico City in December. */
+const mxMin = it => it.s ? toMin(it.s) + (it.tz==='PT'?120:0) : null;
+function fmt(s){ let [h,m]=s.split(':').map(Number); const ap=h>=12?'PM':'AM'; h=h%12||12; return `${h}:${String(m).padStart(2,'0')} ${ap}`; }
+function fmtRange(it){
+  if (it.label) return it.label;
+  if (it.display) return it.display;
+  if (!it.e) return fmt(it.s);
+  const a=fmt(it.s), b=fmt(it.e);
+  return a.slice(-2)===b.slice(-2) ? `${a.slice(0,-3)}<span class="to"> – </span>${b}` : `${a}<span class="to"> – </span>${b}`;
+}
+const longDate = d => new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+function ytBlock(key, small){
+  const v = VIDEOS[key]; if(!v) return '';
+  return `<button class="yt" data-yt="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" aria-label="Play video: ${esc(v.title)}">
+    <span class="play"></span><span class="cap">${esc(v.label||v.title)}<small>${esc(v.channel||'YouTube')}</small></span></button>`;
+}
+const mapsQ = q => encodeURIComponent(q);
+function itemHTML(it, idx){
+  const menuKeys = [].concat(it.menu||[], it.menus||[], it.menu2||[]).filter(k=>MENUS[k]);
+  let actions = '';
+  menuKeys.forEach(k=>{ const m=MENUS[k]; actions += `<button class="btn" data-menu="${k}">${esc(m.button||'Menu')}${menuKeys.length>1?' · '+esc(m.short||m.name):''}</button>`; });
+  const placeQ = it.place || (it.placeMenu && MENUS[it.menu] && MENUS[it.menu].address ? MENUS[it.menu].name+', '+MENUS[it.menu].address : null);
+  if (placeQ) actions += `<button class="btn ghost" data-map="${esc(placeQ)}">Map</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ(placeQ)}">Directions ↗</a>`;
+  if (it.walk) actions += `<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${mapsQ(HOTEL)}&destination=${mapsQ(it.walk)}&travelmode=walking">Walking route ↗</a>`;
+  if (it.track) actions += `<a class="btn ghost" target="_blank" rel="noopener" href="https://www.flightaware.com/live/flight/${it.track}">Track flight ↗</a>`;
+  if (it.whatsapp) actions += `<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${it.whatsapp}">WhatsApp host ↗</a>`;
+  let facts = '';
+  if (it.facts){
+    facts = `<details class="more"><summary>Details</summary><div class="facts">` +
+      Object.entries(it.facts).map(([k,v])=>`<div><h4>${esc(k)}</h4>${Array.isArray(v)?'<ul>'+v.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(v)}</div>`).join('') + `</div></details>`;
+  }
+  const vid = it.video2 && VIDEOS[it.video2] ? `<div class="yt-row">${ytBlock(it.video2)}</div>` : '';
+  return `<li class="item${it.minor?' minor':''}" data-i="${idx}">
+    <div class="when"><div class="t">${fmtRange(it)}</div>${it.tz==='PT'?'<span class="tz">PT · LOS ANGELES</span>':''}</div>
+    <div class="what"><h3>${esc(it.title)}</h3>
+      ${it.host?`<div class="host">${esc(it.host)}</div>`:''}
+      ${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+      ${it.verify?`<div class="verify">⚠︎ ${esc(it.verify)}</div>`:''}
+      ${actions?`<div class="actions">${actions}</div>`:''}
+      <div class="mapslot"></div>
+      ${facts}${vid}
+    </div></li>`;
+}
+function dayHTML(d, n, state){
+  const badge = state==='today' ? '<span class="badge">Today</span>' : state==='next' ? '<span class="badge next">Up next</span>' : '';
+  return `<section class="day" id="d-${d.date}" data-date="${d.date}">
+    <div class="wrap">
+      <div class="day-head reveal">
+        <div><div class="day-kicker">Day ${n} ${badge}</div>
+        <h2>${esc(d.title)}<small>${d.weekday}, ${longDate(d.date)}</small></h2></div>
+        <div class="wx" data-wx="${d.date}"></div>
+      </div>
+      ${d.video && VIDEOS[d.video] ? `<div class="day-video reveal">${ytBlock(d.video)}</div>` : ''}
+      <ol class="timeline">${d.items.map(itemHTML).join('')}</ol>
+    </div></section>`;
+}
+
+let lastKey = '';
+function render(force){
+  const now = cdmxNow();
+  const key = now.date;
+  if (key === lastKey && !force) { markNow(now); return; }
+  lastKey = key;
+
+  const idx = DAYS.map((d,i)=>({d,n:i+1}));
+  const past = idx.filter(x=>x.d.date < now.date);
+  const today = idx.filter(x=>x.d.date === now.date);
+  const future = idx.filter(x=>x.d.date > now.date);
+
+  let html = '';
+  today.forEach(x=> html += dayHTML(x.d, x.n, 'today'));
+  future.forEach((x,i)=> html += dayHTML(x.d, x.n, (!today.length && i===0 && past.length) ? 'next' : (today.length && i===0 ? 'next':'')));
+  document.getElementById('days').innerHTML = html;
+
+  const al = document.getElementById('archiveList');
+  al.innerHTML = past.length
+    ? past.map(x=>`<details class="aday"><summary>Day ${x.n} · ${esc(x.d.title)} <span>${x.d.weekday}, ${longDate(x.d.date)}</span></summary><div>${dayHTML(x.d,x.n,'past')}</div></details>`).join('')
+    : '<p class="empty">Finished days land here at midnight, Mexico City time.</p>';
+  al.querySelectorAll('.item').forEach(el=>el.classList.remove('done'));
+
+  // chips: same order as the page
+  const chips = [...today, ...future].map(x=>`<a class="chip${x.d.date===now.date?' today':''}" href="#d-${x.d.date}">${x.d.weekday.slice(0,3)} ${x.d.date.slice(8)}</a>`).join('')
+    + (past.length ? `<a class="chip past" href="#archive">Archive (${past.length})</a>` : '')
+    + `<a class="chip" href="#info">Flights &amp; hotel</a>`;
+  document.getElementById('chips').innerHTML = chips;
+
+  // status line
+  const first = DAYS[0].date, last = DAYS[DAYS.length-1].date;
+  let txt;
+  if (now.date < first){
+    const days = Math.round((new Date(first+'T00:00:00Z') - new Date(now.date+'T00:00:00Z'))/864e5);
+    txt = days===1 ? 'We leave tomorrow. Car pick-up 4:15 AM.' : `${days} days to go`;
+  } else if (now.date > last){ txt = 'Trip complete. Welcome home.'; }
+  else { txt = `Day ${today[0].n} of ${DAYS.length} · ${today[0].d.title}`; }
+  document.getElementById('statusText').textContent = txt;
+
+  paintWeather();
+  observeReveal();
+  markNow(now);
+}
+
+/* NOW / UP NEXT on today's timeline */
+function markNow(now){
+  const bar = document.getElementById('nownext'), inner = document.getElementById('nownextInner');
+  const day = DAYS.find(d=>d.date===now.date);
+  const sec = document.querySelector(`#days section[data-date="${now.date}"]`);
+  if (!day || !sec){ bar.classList.remove('on'); return; }
+  const els = [...sec.querySelectorAll('.item')];
+  const times = day.items.map(mxMin);
+  /* An item runs from its start to its own end time, or else until the next item starts.
+     NOW = the most recently started item still running (so the optional lunch shows inside
+     the Bazar window, and Bazar shows again after lunch). */
+  const ends = day.items.map((it,i)=>{
+    if (times[i]===null) return null;
+    if (it.e) return toMin(it.e) + (it.tz==='PT'?120:0);
+    const later = times.slice(i+1).find(t=>t!==null && t>times[i]);
+    return later!==undefined ? later : times[i]+120;
+  });
+  let cur = -1, nxt = -1;
+  times.forEach((t,i)=>{ if (t!==null && t<=now.mins && now.mins<ends[i]) cur = i; });
+  for (let i=0;i<times.length;i++){ if (times[i]!==null && times[i] > now.mins){ nxt=i; break; } }
+  els.forEach((el,i)=>{
+    el.classList.toggle('now', i===cur);
+    el.classList.toggle('upnext', i===nxt);
+    el.classList.toggle('done', ends[i]!==null && ends[i] <= now.mins);
+  });
+  let h = '';
+  if (cur>=0) h += `<span><b>Now:</b> ${esc(day.items[cur].title)}</span>`;
+  if (nxt>=0){
+    const mins = times[nxt]-now.mins, inTxt = mins<60?`in ${mins} min`:`in ${Math.floor(mins/60)}h ${mins%60}m`;
+    h += `<span><b>Next · ${fmt(day.items[nxt].s)}</b> (${inTxt}): ${esc(day.items[nxt].title)}</span>`;
+  }
+  h += `<a href="#d-${now.date}">Jump to today</a>`;
+  inner.innerHTML = h;
+  bar.classList.toggle('on', cur>=0 || nxt>=0);
+}
+
+/* =====================================================================
+   INTERACTIONS
+   ===================================================================== */
+document.addEventListener('click', e=>{
+  const yt = e.target.closest('.yt[data-yt]');
+  if (yt && !yt.querySelector('iframe')){
+    yt.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>`);
+    return;
+  }
+  const mb = e.target.closest('[data-map]');
+  if (mb){
+    const slot = mb.closest('.what').querySelector('.mapslot');
+    if (slot.innerHTML){ slot.innerHTML=''; mb.textContent='Map'; return; }
+    slot.innerHTML = `<div class="embed map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://maps.google.com/maps?q=${mapsQ(mb.dataset.map)}&z=16&output=embed"></iframe></div>`;
+    mb.textContent='Hide map'; return;
+  }
+  const menu = e.target.closest('[data-menu]');
+  if (menu){ openMenu(menu.dataset.menu); return; }
+  const ph = e.target.closest('.phrase');
+  if (ph){ speak(ph.dataset.say); return; }
+  if (e.target.closest('#sheetClose') || e.target.id==='sheet') closeSheet();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+function openMenu(k){
+  const m = MENUS[k]; if(!m) return;
+  document.getElementById('sheetTitle').textContent = m.name + (m.cuisine?` · ${m.cuisine}`:'');
+  const open = document.getElementById('sheetOpen'); open.href = m.url; open.textContent = (m.kind==='site'?'Open site':'Open menu')+' in new tab ↗';
+  const body = document.getElementById('sheetBody');
+  if (m.image){
+    body.innerHTML = `<div style="padding:18px;text-align:center"><img src="${m.image}" alt="${esc(m.name)} menu" style="max-width:100%;border-radius:12px"><p style="color:var(--ink3);font-size:13px">Menu photo from ${esc(m.name)}’s website. Dishes and prices may have changed.</p></div>`;
+  } else if (m.iframe){
+    body.innerHTML = `<iframe src="${m.url}" title="${esc(m.name)} menu" loading="lazy"></iframe>`;
+  } else {
+    body.innerHTML = `<div class="fallback"><h2 style="margin:0;font-size:32px;letter-spacing:-.03em">${esc(m.name)}</h2>
+      <p>${esc(m.blurb||'')}</p>
+      <p style="font-size:14px">${esc(m.name)}’s site doesn’t allow its ${m.kind==='site'?'page':'menu'} to be shown inside another page, so it opens in a new tab.</p>
+      <a class="btn" style="font-size:17px;padding:12px 22px" target="_blank" rel="noopener" href="${m.url}">${m.kind==='site'?'Open the site':'Open the menu'} ↗</a>
+      ${m.address?`<p style="font-size:14px;margin-top:22px">${esc(m.address)}</p>`:''}</div>`;
+  }
+  document.getElementById('sheet').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){ const s=document.getElementById('sheet'); if(!s.classList.contains('on'))return; s.classList.remove('on'); document.getElementById('sheetBody').innerHTML=''; document.body.style.overflow=''; }
+
+function speak(t){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang='es-MX'; u.rate=.9;
+  const v = speechSynthesis.getVoices().find(v=>v.lang==='es-MX') || speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));
+  if (v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+
+let io;
+function observeReveal(){
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); return; }
+  io = io || new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* =====================================================================
+   CURRENCY (live, refreshed hourly, cached for offline use)
+   ===================================================================== */
+let RATE = null, RATE_AT = null, RATE_STALE = false;
+const usdIn = document.getElementById('fxUsd'), mxnIn = document.getElementById('fxMxn');
+const n2 = (x,d=2) => x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const parse = v => parseFloat(String(v).replace(/[^0-9.]/g,''));
+function paintFx(){
+  if (!RATE) return;
+  document.getElementById('fxFive').textContent = `${Math.round(5*RATE)} pesos`;
+  const div = Math.round(RATE);
+  document.getElementById('fxRule').innerHTML = `Rule of thumb: <b>pesos ÷ ${div} ≈ dollars</b>. A 100-peso taco plate is about $${n2(100/RATE,0)}.`;
+  const t = RATE_AT ? RATE_AT.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
+  document.getElementById('fxRate').innerHTML = `<span class="live${RATE_STALE?' stale':''}"></span>$1 = ${n2(RATE,2)} MXN<br><span style="font-size:12px">${RATE_STALE?'Offline · saved rate from ':'Updated '}${t}</span>`;
+  const quick = [[1,'usd'],[20,'usd'],[50,'usd'],[100,'usd'],[100,'mxn'],[500,'mxn'],[1000,'mxn']];
+  document.getElementById('fxQuick').innerHTML = quick.map(([v,c])=> c==='usd'
+    ? `<button data-fx="${v}" data-c="usd"><b>$${v}</b> = ${n2(v*RATE,0)} MXN</button>`
+    : `<button data-fx="${v}" data-c="mxn"><b>${n2(v,0)} MXN</b> = $${n2(v/RATE)}</button>`).join('');
+  if (document.activeElement===mxnIn) fromMxn(); else fromUsd();
+}
+function fromUsd(){ const v=parse(usdIn.value); mxnIn.value = isNaN(v)||!RATE ? '' : n2(v*RATE); }
+function fromMxn(){ const v=parse(mxnIn.value); usdIn.value = isNaN(v)||!RATE ? '' : n2(v/RATE); }
+usdIn.addEventListener('input', fromUsd); mxnIn.addEventListener('input', fromMxn);
+document.getElementById('fxSwap').addEventListener('click', ()=>{ const m=mxnIn.value; mxnIn.value=''; usdIn.value=''; mxnIn.focus(); if(m) { mxnIn.value=m; fromMxn(); } });
+document.getElementById('fxQuick').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if (b.dataset.c==='usd'){ usdIn.value=b.dataset.fx; fromUsd(); } else { mxnIn.value=b.dataset.fx; fromMxn(); }
+});
+async function loadRate(){
+  const sources = [
+    async()=>{ const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}); const j=await r.json(); if(j.result!=='success') throw 0; return j.rates.MXN; },
+    async()=>{ const r=await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN',{cache:'no-store'}); const j=await r.json(); return j.rates.MXN; }
+  ];
+  for (const s of sources){
+    try { const v = await s(); if (v>0){ RATE=v; RATE_AT=new Date(); RATE_STALE=false; localStorage.setItem('cdmx_fx', JSON.stringify({v, t:RATE_AT.toISOString()})); paintFx(); return; } } catch(e){}
+  }
+  const c = JSON.parse(localStorage.getItem('cdmx_fx')||'null');
+  if (c){ RATE=c.v; RATE_AT=new Date(c.t); RATE_STALE=true; paintFx(); }
+  else document.getElementById('fxRate').textContent='Rate unavailable offline';
+}
+
+/* =====================================================================
+   WEATHER (Open-Meteo, no key)
+   ===================================================================== */
+let WX = null;
+const WMO = c => c===0?['☀️','Clear']:c<=2?['🌤️','Partly cloudy']:c===3?['☁️','Cloudy']:c<=48?['🌫️','Fog']:c<=57?['🌦️','Drizzle']:c<=67?['🌧️','Rain']:c<=77?['🌨️','Snow']:c<=82?['🌦️','Showers']:['⛈️','Storms'];
+async function loadWeather(){
+  try{
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=19.4326&longitude=-99.1332&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&timezone=America%2FMexico_City&forecast_days=16&temperature_unit=fahrenheit');
+    WX = await r.json();
+    const c = WX.current; const [ic,label]=WMO(c.weather_code);
+    document.getElementById('wxNow').textContent = `${ic} ${Math.round(c.temperature_2m)}°F in CDMX`;
+    paintWeather();
+  }catch(e){ document.getElementById('wxNow').textContent='—'; }
+}
+function paintWeather(){
+  if (!WX || !WX.daily) return;
+  document.querySelectorAll('[data-wx]').forEach(el=>{
+    const i = WX.daily.time.indexOf(el.dataset.wx);
+    if (i<0){ el.innerHTML = '<span style="font-size:13px">Forecast appears ~2 weeks out</span>'; return; }
+    const [ic,label]=WMO(WX.daily.weather_code[i]);
+    const rain = WX.daily.precipitation_probability_max ? WX.daily.precipitation_probability_max[i] : null;
+    el.innerHTML = `<b>${ic} ${Math.round(WX.daily.temperature_2m_max[i])}° / ${Math.round(WX.daily.temperature_2m_min[i])}°</b>${label}${rain!=null?` · ${rain}% rain`:''}`;
+  });
+}
+
+/* =====================================================================
+   CLOCKS + MIDNIGHT ROLLOVER
+   ===================================================================== */
+function tick(){
+  const t = tz => new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
+  document.getElementById('clockMX').textContent = t(TZ);
+  document.getElementById('clockLA').textContent = t('America/Los_Angeles');
+  render(false);   // re-orders the page the moment the Mexico City date changes
+}
+
+/* boot */
+document.getElementById('phrases').innerHTML = PHRASES.map(([es,en])=>`<button class="phrase reveal" data-say="${esc(es)}"><div><b>${esc(es)}</b><span>${esc(en)}</span></div><i>🔊</i></button>`).join('');
+document.getElementById('hotelActions').innerHTML = `<button class="btn ghost" data-map="${esc(HOTEL)}">Map</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ(HOTEL)}">Directions ↗</a><span class="mapslot" style="flex-basis:100%"></span>`;
+document.getElementById('hotelActions').classList.add('what');
+if (VIDEOS.hero) document.getElementById('heroVideo').innerHTML = ytBlock('hero');
+render(true);
+tick();
+setInterval(tick, 30*1000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ tick(); } });
+loadRate(); setInterval(loadRate, 60*60*1000);
+loadWeather(); setInterval(loadWeather, 3*60*60*1000);
+</script>
+</body>
+</html>
