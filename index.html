@@ -60,6 +60,8 @@ button{font:inherit;color:inherit}
 .fx-big{font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
 .fx-big .eq{color:var(--ink3);font-weight:500;margin:0 .18em}
 .fx-big .mx{background:linear-gradient(90deg,#1d8f3a,#e3006d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-one{font-size:clamp(20px,3.5vw,26px);font-weight:600;letter-spacing:-.03em;color:var(--ink2);margin-top:6px}
+.fx-one b{color:var(--ink)}
 .fx-rule{font-size:14px;color:var(--ink2);margin-top:4px}
 .fx-rate{font-size:13px;color:var(--ink3);text-align:right}
 .fx-rate .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
@@ -82,6 +84,8 @@ button{font:inherit;color:inherit}
 @media (prefers-color-scheme:dark){.fx-mini{background:rgba(44,44,46,.86)}}
 .fx-mini .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--bg2)}
 .fx-mini b{font-weight:600}
+.fx-mini-lines{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left}
+.fx-mini-lines .one{font-size:12px;color:var(--ink2)}
 .fx-mini:hover{transform:translateY(-1px)}
 .fx-dock .fx{display:none;width:min(440px, calc(100vw - 24px));margin:0;background:var(--card);border-radius:24px;padding:20px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.22), inset 0 0 0 1px var(--line);animation:pop .22s cubic-bezier(.2,.8,.2,1);transform-origin:top right}
 .fx-dock.open .fx{display:block}
@@ -241,13 +245,14 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
 </nav>
 <div class="nownext" id="nownext"><div class="wrap" id="nownextInner"></div></div>
 <div class="fx-dock" id="fxDock">
-  <button class="fx-mini" id="fxMini" type="button" aria-expanded="false" aria-controls="fx" aria-label="Open currency converter"><span class="ico">🇲🇽</span><b>US$5 = <span id="fxMiniVal">—</span> Mexican pesos</b></button>
+  <button class="fx-mini" id="fxMini" type="button" aria-expanded="false" aria-controls="fx" aria-label="Open currency converter"><span class="ico">🇲🇽</span><span class="fx-mini-lines"><span class="one">US$1 = <span id="fxMiniOne">—</span> pesos</span><b>US$5 = <span id="fxMiniVal">—</span> Mexican pesos</b></span></button>
 
     <div class="fx" id="fx" role="dialog" aria-label="Currency converter">
       <button class="fx-close" id="fxClose" type="button" aria-label="Close converter">✕</button>
       <div class="fx-top">
         <div>
           <div class="fx-label">🇲🇽 Mexican pesos · mental shortcut</div>
+          <div class="fx-one">US$1 = <b id="fxOne">—</b> pesos</div>
           <div class="fx-big"><span>US$5</span><span class="eq">=</span><span class="mx" id="fxFive">— pesos</span></div>
           <div class="fx-rule" id="fxRule">Loading today’s rate…</div>
         </div>
@@ -796,6 +801,8 @@ function paintFx(){
   if (!RATE) return;
   document.getElementById('fxFive').textContent = `${Math.round(5*RATE)} pesos`;
   document.getElementById('fxMiniVal').textContent = Math.round(5*RATE);
+  document.getElementById('fxMiniOne').textContent = n2(RATE);
+  document.getElementById('fxOne').textContent = n2(RATE);
   const div = Math.round(RATE);
   document.getElementById('fxRule').innerHTML = `Rule of thumb: <b>pesos ÷ ${div} ≈ dollars</b>. A 100-peso taco plate is about $${n2(100/RATE,0)}.`;
   const t = RATE_AT ? RATE_AT.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
