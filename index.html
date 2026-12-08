@@ -242,7 +242,6 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
       <div class="fx-quick" id="fxQuick"></div>
     </div>
   </div>
-  <div class="hero-media" id="heroVideo"></div>
 </header>
 
 <main id="days"></main>
@@ -301,6 +300,14 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
   <div class="wrap">
     <h2>Archive.</h2>
     <div id="archiveList"></div>
+  </div>
+</section>
+
+<section class="info" id="general">
+  <div class="wrap">
+    <h2>General.</h2>
+    <p style="color:var(--ink2);margin-top:-12px">An overview of Mexico City before you go.</p>
+    <div id="generalVideo"></div>
   </div>
 </section>
 
@@ -366,7 +373,7 @@ const VIDEOS = {
 };
 
 const DAYS = [
- { date:'2026-12-19', weekday:'Saturday', title:'Arrival & Lucha Libre', video:'lucha', items:[
+ { date:'2026-12-19', weekday:'Saturday', title:'Arrival & Lucha Libre', items:[
    {s:'04:15', tz:'PT', title:'Car pick-up to LAX', note:'Leona, Stacy, Bailey, Ben and Paul'},
    {s:'04:30', tz:'PT', title:'Jody and Joel Uber to LAX'},
    {s:'05:00', tz:'PT', title:'Arrive at LAX for check-in', place:'LAX Terminal 4, Los Angeles'},
@@ -382,10 +389,10 @@ const DAYS = [
        'Highlights':['A cold beer or mezcal and an intro to lucha libre and its masks','Walk to a local taquería for tacos','Stroll to Arena Coliseo for about 2 hours of live lucha libre (show starts 7:30 PM)'],
        'Included':'Arena tickets, full meal, specialty drinks and keepsakes',
        'Good to know':'Light activity. No large cameras in the arena. Bring pesos for souvenirs like luchador masks.'
-     }, menu:'coliseo'},
+     }, menu:'coliseo', video2:'lucha'},
    {s:'21:30', title:'Uber or walk back to the hotel', minor:true}
  ]},
- { date:'2026-12-20', weekday:'Sunday', title:'Bazar Fusión & Churro Making Class', video:'churros', items:[
+ { date:'2026-12-20', weekday:'Sunday', title:'Bazar Fusión & Churro Making Class', items:[
    {s:'06:00', e:'09:00', title:'Complimentary buffet breakfast at the hotel', minor:true},
    {s:'10:10', title:'Meet in lobby (if walking)', minor:true},
    {s:'10:15', title:'Depart hotel on foot (about 30 minutes)', minor:true, walk:'Bazar Fusión, Londres 37, Juárez, Ciudad de México'},
@@ -399,13 +406,13 @@ const DAYS = [
        'Highlights':['Churro history with a master churrero','Watch vegan dough become fresh cinnamon-sugar churros','Taste them hot','Step behind the counter and make your own'],
        'Included':'Churros (drinks not included)',
        'Good to know':'Beginner level. 3rd floor, stairs only, no elevator.'
-     }},
+     }, video2:'churros'},
    {s:'16:00', e:'18:00', title:'Siesta and downtime at the hotel'},
    {s:'18:25', title:'Meet in lobby', minor:true},
    {s:'18:30', title:'Depart hotel', minor:true},
    {s:'19:00', title:'Sunday dinner', note:'Restaurant TBD.'}
  ]},
- { date:'2026-12-21', weekday:'Monday', title:'Market Food Tour & Zócalo', video:'markets', items:[
+ { date:'2026-12-21', weekday:'Monday', title:'Market Food Tour & Zócalo', items:[
    {s:'06:00', e:'08:30', title:'Breakfast at the hotel', minor:true},
    {s:'08:55', title:'Meet in lobby', minor:true},
    {s:'09:00', title:'Depart hotel', minor:true},
@@ -415,14 +422,14 @@ const DAYS = [
        'Highlights':['Public transit to La Merced for a classic Mexican breakfast, tacos, and chile, fruit and spice stalls','Street tacos at La Meche (vegetarian options)','Sonora Market: herbs and local traditions','San Juan Market: regional snacks (grasshoppers if you’re curious) and a guided mezcal tasting'],
        'Included':'Full meal, specialty drinks and transit fares',
        'Good to know':'Light activity. Allow extra time for traffic.'
-     }},
+     }, video2:'markets'},
    {s:'14:00', title:'Travel back to the hotel · afternoon break'},
    {s:'16:55', title:'Meet in lobby', minor:true},
    {s:'17:00', title:'Walk to Balcón del Zócalo (25–30 minutes, 1.4 miles)', note:'East on Paseo de la Reforma to Alameda Central, straight down Av. Juárez past Palacio de Bellas Artes, then the pedestrian-only Av. Francisco I. Madero. Faster than Uber at rush hour.', walk:'Balcón del Zócalo, Avenida 5 de Mayo 61, Centro Histórico, Ciudad de México'},
    {s:'17:45', title:'Dinner on the rooftop at Balcón del Zócalo', note:'Catch the 6:00 PM flag-lowering ceremony and the sunset.', place:'Balcón del Zócalo, Avenida 5 de Mayo 61, Centro Histórico, Ciudad de México', menu:'balcon', video2:'flag'},
    {s:'20:00', title:'Zócalo · Festival Luces de Invierno', note:'Light tunnel, illuminated trees and free concerts in Plaza de la Constitución. Walk or Uber back afterward.', place:'Zócalo, Plaza de la Constitución, Centro, Ciudad de México', video2:'lights'}
  ]},
- { date:'2026-12-22', weekday:'Tuesday', title:'Frida Kahlo & Coyoacán Food Walk & Spa', video:'frida', items:[
+ { date:'2026-12-22', weekday:'Tuesday', title:'Frida Kahlo & Coyoacán Food Walk & Spa', items:[
    {s:'06:00', e:'09:00', title:'Breakfast at the hotel', minor:true},
    {s:'08:25', title:'Meet in lobby', minor:true},
    {s:'08:30', title:'Depart hotel by Uber', minor:true, note:'Check the Uber destination is in Coyoacán.'},
@@ -433,7 +440,7 @@ const DAYS = [
        'Included':'Museum admission, the guided walk and market snacks',
        'Ends at':'Frida Kahlo Museum, Londres 247, Del Carmen, Coyoacán',
        'Good to know':'Comfortable shoes for cobblestones, sun protection and cash for extras. No large backpacks in the museum (no cloakroom). Contact by email: fridakahlovip@eltaco.club (phones not monitored).'
-     }, menu2:'frida'},
+     }, menu2:'frida', video2:'frida'},
    {s:'13:30', title:'Return to the hotel'},
    {s:'14:30', title:'Siesta and free time'},
    {s:'18:10', title:'Meet in lobby', minor:true},
@@ -441,12 +448,12 @@ const DAYS = [
    {s:'18:45', title:'Dinner at Enzu Restaurante y Bar', note:'Japanese: robata grill and omakase counter, inside the SO/ hotel at Paseo de la Reforma 355, a short ride up Reforma.', menus:['enzu','enzudrinks'], place:'Enzu, SO/ Mexico City Reforma, Paseo de la Reforma 355, Cuauhtémoc, Ciudad de México'},
    {s:null, label:'After dinner', title:'Neighborhood Las Posadas processions', note:'To be confirmed.', video2:'posadas'}
  ]},
- { date:'2026-12-23', weekday:'Wednesday', title:'Roma Norte, Condesa, Ling Ling & Ballet Folklórico', video:'roma', items:[
+ { date:'2026-12-23', weekday:'Wednesday', title:'Roma Norte, Condesa, Ling Ling & Ballet Folklórico', items:[
    {s:'06:00', e:'09:00', title:'Breakfast at the hotel', minor:true},
    {s:'10:10', title:'Meet in lobby', minor:true},
    {s:'10:15', title:'Depart hotel by Uber to Calle Colima / Panadería Rosetta', note:'A morning of shopping and exploring Roma and Condesa.', minor:true},
    {s:'10:30', title:'Panadería Rosetta', note:'Coffee and a warm rol de guayaba, then cross the street to browse 180º Shop (Colima 180).', place:'Panadería Rosetta, Colima 179, Roma Norte, Ciudad de México', menu:'rosetta'},
-   {s:'11:00', title:'Stroll west through Roma Norte', note:'Along Calle Colima and Calle Tabasco. Stops: ZII ROPA (Tabasco 61) and Kloer Boutique (Colima 370).', place:'Calle Colima 370, Roma Norte, Ciudad de México'},
+   {s:'11:00', title:'Stroll west through Roma Norte', note:'Along Calle Colima and Calle Tabasco. Stops: ZII ROPA (Tabasco 61) and Kloer Boutique (Colima 370).', place:'Calle Colima 370, Roma Norte, Ciudad de México', video2:'roma'},
    {s:'12:00', display:'12:00 or 1:00 PM', title:'Lunch / brunch at Lardo', note:'Agustín Melgar 6 / Mazatlán 5, Condesa. Booked on OpenTable.', verify:'Check whether the reservation is 12:00 PM or 1:00 PM.', place:'Lardo, Agustín Melgar 6, Condesa, Ciudad de México', menu:'lardo'},
    {s:'14:30', title:'Stroll Parque México and Avenida Amsterdam', note:'Then back to the hotel to get ready.', place:'Parque México, Condesa, Ciudad de México'},
    {s:'16:15', title:'Meet in lobby', minor:true},
@@ -455,7 +462,7 @@ const DAYS = [
    {s:'18:40', title:'Ballet Folklórico de México de Amalia Hernández · Navidades en México', note:'General A seating, booked through the hotel concierge.', verify:'Confirm the venue with the concierge. The company’s site says Navidades en México is staged at Castillo de Chapultepec.', menu:'ballet',
      facts:{'Highlights':['Seasonal Christmas production of traditional Mexican folkloric dance and music','The Annunciation, a living nativity (nacimiento viviente) and the Three Kings (Reyes Magos)']}, video2:'ballet'}
  ]},
- { date:'2026-12-24', weekday:'Thursday', title:'Departure', video:null, items:[
+ { date:'2026-12-24', weekday:'Thursday', title:'Departure', items:[
    {s:'06:00', e:'09:00', title:'Breakfast at the hotel', minor:true},
    {s:'09:00', e:'12:00', title:'Free time and hotel check-out', note:'Check out by 12:00 PM.'},
    {s:'11:45', e:'12:30', title:'Transit to Mexico City Airport (MEX)'},
@@ -546,7 +553,6 @@ function dayHTML(d, n, state){
         <h2>${esc(d.title)}<small>${d.weekday}, ${longDate(d.date)}</small></h2></div>
         <div class="wx" data-wx="${d.date}"></div>
       </div>
-      ${d.video && VIDEOS[d.video] ? `<div class="day-video reveal">${ytBlock(d.video)}</div>` : ''}
       <ol class="timeline">${d.items.map(itemHTML).join('')}</ol>
     </div></section>`;
 }
@@ -577,7 +583,8 @@ function render(force){
   // chips: same order as the page
   const chips = [...today, ...future].map(x=>`<a class="chip${x.d.date===now.date?' today':''}" href="#d-${x.d.date}">${x.d.weekday.slice(0,3)} ${x.d.date.slice(8)}</a>`).join('')
     + (past.length ? `<a class="chip past" href="#archive">Archive (${past.length})</a>` : '')
-    + `<a class="chip" href="#info">Flights &amp; hotel</a>`;
+    + `<a class="chip" href="#info">Flights &amp; hotel</a>`
+    + `<a class="chip" href="#general">General</a>`;
   document.getElementById('chips').innerHTML = chips;
 
   // status line
@@ -772,7 +779,7 @@ function tick(){
 document.getElementById('phrases').innerHTML = PHRASES.map(([es,en])=>`<button class="phrase reveal" data-say="${esc(es)}"><div><b>${esc(es)}</b><span>${esc(en)}</span></div><i>🔊</i></button>`).join('');
 document.getElementById('hotelActions').innerHTML = `<button class="btn ghost" data-map="${esc(HOTEL)}">Map</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ(HOTEL)}">Directions ↗</a><span class="mapslot" style="flex-basis:100%"></span>`;
 document.getElementById('hotelActions').classList.add('what');
-if (VIDEOS.hero) document.getElementById('heroVideo').innerHTML = ytBlock('hero');
+if (VIDEOS.hero) document.getElementById('generalVideo').innerHTML = ytBlock('hero');
 render(true);
 tick();
 setInterval(tick, 30*1000);
