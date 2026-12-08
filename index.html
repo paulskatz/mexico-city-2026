@@ -31,12 +31,17 @@ button{font:inherit;color:inherit}
 @media (prefers-color-scheme:dark){.nav{background:rgba(22,22,23,.72)}}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:52px}
 .brand{font-weight:600;font-size:15px;white-space:nowrap}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 6px;margin:-6px 0;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;font-size:12px;padding:5px 11px;border-radius:980px;color:var(--ink);background:transparent;border:1px solid var(--line);white-space:nowrap}
+.chip{flex:none;font-size:12px;padding:6px 12px;border-radius:980px;color:var(--ink);background:transparent;border:1px solid var(--line);white-space:nowrap;transition:transform .15s ease, box-shadow .15s ease}
 .chip:hover{text-decoration:none;background:var(--bg2)}
-.chip.today{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.past{opacity:.45}
+/* each day has its own color: on its chip and on its section heading */
+.chip.day{background:var(--c);border-color:transparent;color:#fff;font-weight:600;font-size:13px}
+.chip.day span{font-weight:400;opacity:.85}
+.chip.day:hover{background:var(--c);filter:brightness(1.1)}
+.chip.day.inview{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c);transform:scale(1.04)}
+.chip.day.today::before{content:"● ";font-size:9px;vertical-align:2px}
 
 /* ---------- hero ---------- */
 .hero{text-align:center;padding:64px 0 28px;background:var(--bg)}
@@ -70,6 +75,28 @@ button{font:inherit;color:inherit}
 .fx-quick button b{font-weight:600}
 .fx-quick button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
 
+/* ---------- converter dock ---------- */
+.fx-dock{position:fixed;top:62px;right:max(12px, calc((100vw - 980px)/2 + 22px));z-index:45;display:flex;flex-direction:column;align-items:flex-end}
+.fx-mini{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:980px;font-size:14px;color:var(--ink);
+  background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 6px 20px rgba(0,0,0,.12), inset 0 0 0 1px var(--line)}
+@media (prefers-color-scheme:dark){.fx-mini{background:rgba(44,44,46,.86)}}
+.fx-mini .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d8f3a,#e3006d)}
+.fx-mini b{font-weight:600}
+.fx-mini:hover{transform:translateY(-1px)}
+.fx-dock .fx{display:none;width:min(440px, calc(100vw - 24px));margin:0;background:var(--card);border-radius:24px;padding:20px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.22), inset 0 0 0 1px var(--line);animation:pop .22s cubic-bezier(.2,.8,.2,1);transform-origin:top right}
+.fx-dock.open .fx{display:block}
+.fx-dock.open .fx-mini{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.fx-dock .fx-big{font-size:clamp(30px,8vw,40px)}
+.fx-dock .fx-field,.fx-dock .fx-quick button{background:var(--bg2)}
+.fx-dock .fx-field input{font-size:22px}
+.fx-dock .fx-conv{grid-template-columns:1fr auto 1fr}
+.fx-dock .fx-swap{transform:none;background:var(--bg2)}
+.fx-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:0;background:var(--bg2);cursor:pointer;font-size:14px}
+.fx-dock .fx{position:relative}
+.fx-dock .fx-top{padding-right:34px}
+.fx-dock .fx-rate{text-align:left;width:100%}
+
 /* ---------- hero video ---------- */
 .hero-media{max-width:980px;margin:34px auto 0;padding:0 22px}
 
@@ -85,6 +112,8 @@ section.day{padding:72px 0 24px;scroll-margin-top:60px}
 section.day + section.day, section.info, .archive{border-top:1px solid var(--line)}
 .day-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:28px}
 .day-kicker{font-size:15px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:10px;align-items:center}
+.day-kicker .dnum{background:var(--c);color:#fff;border-radius:980px;padding:4px 12px;font-size:13px;letter-spacing:.06em}
+.day h2 small{color:var(--c)!important}
 .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:980px;background:var(--blue);color:#fff}
 .badge.next{background:var(--ink);color:var(--bg)}
 .day h2{font-size:clamp(34px,5.5vw,56px);line-height:1.07;font-weight:700;letter-spacing:-.04em;margin:6px 0 0}
@@ -186,6 +215,9 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 @media (max-width:640px){
+  .fx-dock .fx-field{padding:9px 10px}
+  .fx-dock .fx-field input{font-size:19px}
+  .fx-dock .fx-field span{font-size:11px}
   body{font-size:16px}
   .item{grid-template-columns:1fr;padding:16px}
   .when .t{font-size:17px}
@@ -196,7 +228,7 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
   .wx{text-align:left}
   .brand{display:none}
 }
-@media print{.nav,.nownext,.fx,.hero-media,.day-video,.yt-row,.actions,.archive,.sheet{display:none!important}.reveal{opacity:1;transform:none}section.day{padding:20px 0;break-inside:avoid-page}}
+@media print{.nav,.nownext,.fx,.fx-dock,.hero-media,.day-video,.yt-row,.actions,.archive,.sheet{display:none!important}.reveal{opacity:1;transform:none}section.day{padding:20px 0;break-inside:avoid-page}}
 </style>
 </head>
 <body>
@@ -208,20 +240,11 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
   </div>
 </nav>
 <div class="nownext" id="nownext"><div class="wrap" id="nownextInner"></div></div>
+<div class="fx-dock" id="fxDock">
+  <button class="fx-mini" id="fxMini" type="button" aria-expanded="false" aria-controls="fx" aria-label="Open currency converter"><span class="ico">$</span><b>$5 = <span id="fxMiniVal">—</span> pesos</b></button>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Katz Family Trip</p>
-    <h1>Mexico City.</h1>
-    <div class="status" id="status"><span class="dot"></span><span id="statusText">Loading…</span></div>
-    <div class="glance">
-      <span>Mexico City <b id="clockMX">--:--</b></span>
-      <span>Los Angeles <b id="clockLA">--:--</b></span>
-      <span>Right now <b id="wxNow">—</b></span>
-    </div>
-
-    <!-- Currency converter -->
-    <div class="fx" id="fx" aria-label="Currency converter">
+    <div class="fx" id="fx" role="dialog" aria-label="Currency converter">
+      <button class="fx-close" id="fxClose" type="button" aria-label="Close converter">✕</button>
       <div class="fx-top">
         <div>
           <div class="fx-label">Mental shortcut</div>
@@ -237,6 +260,19 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
       </div>
       <div class="fx-quick" id="fxQuick"></div>
     </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Katz Family Trip</p>
+    <h1>Mexico City.</h1>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Loading…</span></div>
+    <div class="glance">
+      <span>Mexico City <b id="clockMX">--:--</b></span>
+      <span>Los Angeles <b id="clockLA">--:--</b></span>
+      <span>Right now <b id="wxNow">—</b></span>
+    </div>
+
   </div>
 </header>
 
@@ -483,6 +519,8 @@ const DAYS = [
  ]}
 ];
 
+const DAY_COLORS = ['#d6006a','#c25400','#1d8f3a','#0071e3','#5e5ce6','#a33fd1'];
+const DAY_TAGS = ['Lucha','Churros','Markets','Frida','Roma','Home'];
 const PHRASES = [
   ['La cuenta, por favor','The check, please'],
   ['¿Cuánto cuesta?','How much is it?'],
@@ -557,10 +595,10 @@ function itemHTML(it, idx){
 }
 function dayHTML(d, n, state){
   const badge = state==='today' ? '<span class="badge">Today</span>' : state==='next' ? '<span class="badge next">Up next</span>' : '';
-  return `<section class="day" id="d-${d.date}" data-date="${d.date}">
+  return `<section class="day" id="d-${d.date}" data-date="${d.date}" style="--c:${DAY_COLORS[n-1]}">
     <div class="wrap">
       <div class="day-head reveal">
-        <div><div class="day-kicker">Day ${n} ${badge}</div>
+        <div><div class="day-kicker"><span class="dnum">Day ${n}</span> ${badge}</div>
         <h2>${esc(d.title)}<small>${d.weekday}, ${longDate(d.date)}</small></h2></div>
         <div class="wx" data-wx="${d.date}"></div>
       </div>
@@ -592,7 +630,7 @@ function render(force){
   al.querySelectorAll('.item').forEach(el=>el.classList.remove('done'));
 
   // chips: same order as the page
-  const chips = [...today, ...future].map(x=>`<a class="chip${x.d.date===now.date?' today':''}" href="#d-${x.d.date}">${x.d.weekday.slice(0,3)} ${x.d.date.slice(8)}</a>`).join('')
+  const chips = [...today, ...future].map(x=>`<a class="chip day${x.d.date===now.date?' today':''}" data-date="${x.d.date}" style="--c:${DAY_COLORS[x.n-1]}" href="#d-${x.d.date}">${x.d.weekday.slice(0,3)} ${x.d.date.slice(8)} <span>· ${DAY_TAGS[x.n-1]}</span></a>`).join('')
     + (past.length ? `<a class="chip past" href="#archive">Archive (${past.length})</a>` : '')
     + `<a class="chip" href="#info">Flights &amp; hotel</a>`
     + `<a class="chip" href="#general">General</a>`;
@@ -611,7 +649,44 @@ function render(force){
   paintWeather();
   observeReveal();
   markNow(now);
+  spy();
+  placeDock();
 }
+
+/* highlight the date chip for the day on screen, and keep it visible in the chip row */
+let spyIO;
+function spy(){
+  if (!('IntersectionObserver' in window)) return;
+  if (spyIO) spyIO.disconnect();
+  spyIO = new IntersectionObserver(es=>es.forEach(e=>{
+    if (!e.isIntersecting) return;
+    const d = e.target.dataset.date, row = document.getElementById('chips');
+    row.querySelectorAll('.chip.day').forEach(c=>c.classList.toggle('inview', c.dataset.date===d));
+    const c = row.querySelector(`.chip.day[data-date="${d}"]`);
+    if (c) row.scrollTo({left: c.offsetLeft - 40, behavior:'smooth'});
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('#days section.day').forEach(sec=>spyIO.observe(sec));
+}
+
+/* converter dock: sits just under the date bar (and under the Now bar when it shows) */
+function placeDock(){
+  const nav = document.querySelector('.nav').getBoundingClientRect();
+  const nn = document.getElementById('nownext');
+  const b = nn.classList.contains('on') ? Math.max(nav.bottom, nn.getBoundingClientRect().bottom) : nav.bottom;
+  document.getElementById('fxDock').style.top = (b + 10) + 'px';
+}
+window.addEventListener('scroll', placeDock, {passive:true});
+window.addEventListener('resize', placeDock);
+const fxDock = document.getElementById('fxDock');
+function fxOpen(open){
+  fxDock.classList.toggle('open', open);
+  document.getElementById('fxMini').setAttribute('aria-expanded', open);
+  if (open) setTimeout(()=>{ const i=document.getElementById('fxUsd'); i.focus({preventScroll:true}); i.select(); }, 50);
+}
+document.getElementById('fxMini').addEventListener('click', e=>{ e.stopPropagation(); fxOpen(true); });
+document.getElementById('fxClose').addEventListener('click', e=>{ e.stopPropagation(); fxOpen(false); });
+document.addEventListener('click', e=>{ if (fxDock.classList.contains('open') && !fxDock.contains(e.target)) fxOpen(false); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') fxOpen(false); });
 
 /* NOW / UP NEXT on today's timeline */
 function markNow(now){
@@ -720,6 +795,7 @@ const parse = v => parseFloat(String(v).replace(/[^0-9.]/g,''));
 function paintFx(){
   if (!RATE) return;
   document.getElementById('fxFive').textContent = `${Math.round(5*RATE)} pesos`;
+  document.getElementById('fxMiniVal').textContent = Math.round(5*RATE);
   const div = Math.round(RATE);
   document.getElementById('fxRule').innerHTML = `Rule of thumb: <b>pesos ÷ ${div} ≈ dollars</b>. A 100-peso taco plate is about $${n2(100/RATE,0)}.`;
   const t = RATE_AT ? RATE_AT.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
