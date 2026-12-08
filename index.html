@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
 .fx-mini{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:980px;font-size:14px;color:var(--ink);
   background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 6px 20px rgba(0,0,0,.12), inset 0 0 0 1px var(--line)}
 @media (prefers-color-scheme:dark){.fx-mini{background:rgba(44,44,46,.86)}}
-.fx-mini .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d8f3a,#e3006d)}
+.fx-mini .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--bg2)}
 .fx-mini b{font-weight:600}
 .fx-mini:hover{transform:translateY(-1px)}
 .fx-dock .fx{display:none;width:min(440px, calc(100vw - 24px));margin:0;background:var(--card);border-radius:24px;padding:20px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.22), inset 0 0 0 1px var(--line);animation:pop .22s cubic-bezier(.2,.8,.2,1);transform-origin:top right}
@@ -241,22 +241,22 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
 </nav>
 <div class="nownext" id="nownext"><div class="wrap" id="nownextInner"></div></div>
 <div class="fx-dock" id="fxDock">
-  <button class="fx-mini" id="fxMini" type="button" aria-expanded="false" aria-controls="fx" aria-label="Open currency converter"><span class="ico">$</span><b>$5 = <span id="fxMiniVal">—</span> pesos</b></button>
+  <button class="fx-mini" id="fxMini" type="button" aria-expanded="false" aria-controls="fx" aria-label="Open currency converter"><span class="ico">🇲🇽</span><b>US$5 = <span id="fxMiniVal">—</span> Mexican pesos</b></button>
 
     <div class="fx" id="fx" role="dialog" aria-label="Currency converter">
       <button class="fx-close" id="fxClose" type="button" aria-label="Close converter">✕</button>
       <div class="fx-top">
         <div>
-          <div class="fx-label">Mental shortcut</div>
-          <div class="fx-big"><span>$5</span><span class="eq">=</span><span class="mx" id="fxFive">— pesos</span></div>
+          <div class="fx-label">🇲🇽 Mexican pesos · mental shortcut</div>
+          <div class="fx-big"><span>US$5</span><span class="eq">=</span><span class="mx" id="fxFive">— pesos</span></div>
           <div class="fx-rule" id="fxRule">Loading today’s rate…</div>
         </div>
         <div class="fx-rate" id="fxRate"><span class="live"></span>Fetching rate…</div>
       </div>
       <div class="fx-conv">
-        <label class="fx-field"><span>USD $</span><input id="fxUsd" inputmode="decimal" value="20" aria-label="US dollars"></label>
+        <label class="fx-field"><span>🇺🇸 USD</span><input id="fxUsd" inputmode="decimal" value="20" aria-label="US dollars"></label>
         <button class="fx-swap" id="fxSwap" type="button" aria-label="Clear and swap">⇄</button>
-        <label class="fx-field"><span>MXN $</span><input id="fxMxn" inputmode="decimal" aria-label="Mexican pesos"></label>
+        <label class="fx-field"><span>🇲🇽 MXN</span><input id="fxMxn" inputmode="decimal" aria-label="Mexican pesos"></label>
       </div>
       <div class="fx-quick" id="fxQuick"></div>
     </div>
