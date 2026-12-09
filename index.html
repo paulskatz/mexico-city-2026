@@ -440,7 +440,12 @@ const DAYS = [
    {s:'05:00', tz:'PT', title:'Arrive at LAX for check-in', place:'LAX Terminal 4, Los Angeles'},
    {s:'08:00', tz:'PT', title:'Depart LAX · American Airlines AA 2546', note:'3h 44m flight', track:'AAL2546'},
    {s:'13:44', title:'Arrive Mexico City International Airport (MEX), Terminal 1', place:'Aeropuerto Internacional de la Ciudad de México Terminal 1'},
-   {s:'14:00', e:'17:00', title:'Immigration, luggage and car service to the hotel', note:'Car booked through the hotel concierge; driver meeting details TBD. Allow at least 1 hour for the drive.'},
+   {s:'14:00', e:'17:00', title:'Immigration, luggage and car service to the hotel', note:'Hotel driver meets you at Terminal 1, Exit door 8 (PUERTA 8), just after customs, holding a sign with your name. Allow at least 1 hour for the drive.',
+     facts:{
+       'Meeting point':'Terminal 1, Exit door 8, just after the customs clearance area',
+       'Look for':['The PUERTA 8 sign, between gate E2 and gate E3, in front of the escalator','The hotel driver holding a sign with your name'],
+       'Booked through':'The hotel concierge'
+     }},
    {s:'16:30', title:'Check in at Le Méridien and drop off bags', place:HOTEL},
    {s:'17:25', title:'Meet in lobby', minor:true},
    {s:'17:30', title:'Depart hotel for the Lucha Libre meeting point', minor:true},
