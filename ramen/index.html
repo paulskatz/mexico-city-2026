@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramen after 9 pm · Mexico City</title>
+<meta name="description" content="Late-night ramen near Le Méridien Mexico City Reforma, December 19–23, 2026.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Ramen after 9 pm · Mexico City">
+<meta property="og:description" content="Late-night ramen near the hotel, December 19–23.">
+<meta property="og:image" content="https://paulskatz.github.io/mexico-city-2026/ramen/ramen-guy.jpg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{
+  --bg:#fff; --bg2:#f5f5f7; --card:#fff; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+  --line:rgba(0,0,0,.08); --blue-ink:#0066cc; --green:#1d8f3a; --amber:#b25000; --amber-bg:#fff4e5;
+  --rust:#a8381f; --teal:#0e6b74; --hotel:#1d2a33;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"New York",ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--bg2:#121214;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#8e8e93;--line:rgba(255,255,255,.12);
+    --blue-ink:#2997ff;--green:#30d158;--amber:#ffb340;--amber-bg:#3a2a10;--rust:#ff7a5c;--teal:#4cc3cf;--hotel:#e5e5ea}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* hero */
+.hero{padding:40px 0 18px}
+.hero-grid{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.lede{font-size:19px;color:var(--ink2);margin:14px 0 0;max-width:30em}
+.lede b{color:var(--ink);font-weight:600}
+.hero img{width:220px;height:220px;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.16)}
+.status{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:600;padding:8px 14px;border-radius:980px;background:var(--bg2)}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(48,209,88,.2)}
+
+/* day picker */
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;margin:22px 0 0;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;cursor:pointer;text-align:left;min-width:92px;transition:transform .15s,box-shadow .15s}
+.day b{display:block;font-size:15px}
+.day small{font-size:12px;color:var(--ink2)}
+.day:hover{transform:translateY(-1px)}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-pressed="true"] small{color:inherit;opacity:.75}
+.day .tg{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rust)}
+.day[aria-pressed="true"] .tg{color:inherit}
+
+/* map */
+.mapbox{margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);height:440px;position:relative;background:var(--bg2)}
+#map{position:absolute;inset:0}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font:700 13px/1 var(--font);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.h{background:var(--hotel);color:var(--bg)}
+.pin.off{opacity:.38;filter:grayscale(1)}
+.pin.sel{transform:scale(1.25)}
+.leaflet-container{font-family:var(--font)}
+.tiles{filter:saturate(.35) contrast(.95) brightness(1.04)}
+@media (prefers-color-scheme:dark){.tiles{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.85)}}
+.legend{font-size:13px;color:var(--ink2);margin:10px 2px 0}
+
+/* list */
+h2{font-size:28px;letter-spacing:-.02em;margin:40px 0 4px}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
+.list{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 16px;scroll-margin-top:16px;transition:box-shadow .2s, opacity .2s}
+.card.sel{box-shadow:0 0 0 3px var(--c)}
+.card.closed{opacity:.55}
+.num{grid-row:1 / span 6;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:2px}
+.card h3{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.dist{grid-column:3;grid-row:1;font-size:15px;color:var(--c);white-space:nowrap;text-align:right;padding-top:4px}
+.addr{color:var(--ink2);font-size:15px;grid-column:2 / span 2}
+.tonight{grid-column:2 / span 2;font-size:20px;color:var(--c);margin-top:6px;font-weight:500}
+.tonight .open{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:6px;padding:2px 7px;vertical-align:3px;margin-left:6px}
+.card.closed .tonight{color:var(--ink2)}
+.style{grid-column:2 / span 2;font-size:15px;margin-top:2px}
+.week{grid-column:2 / span 2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.week div{background:var(--bg2);border-radius:10px;padding:6px 4px;text-align:center;font-size:12px;color:var(--ink2);line-height:1.3}
+.week div b{display:block;color:var(--ink);font-size:13px}
+.week div.x b{color:var(--ink3);font-weight:500}
+.weekcap{display:none;grid-column:2;font-size:11px;color:var(--ink3);margin:10px 0 -6px}
+.week div.cur{box-shadow:inset 0 0 0 2px var(--c)}
+.note{grid-column:2 / span 2;font-size:14px;color:var(--ink2);margin-top:10px}
+.note.warn{color:var(--amber);background:var(--amber-bg);border-radius:10px;padding:8px 12px}
+.btns{grid-column:2 / span 2;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:8px 14px;border-radius:980px;background:rgba(0,113,227,.1);color:var(--blue-ink);border:0;cursor:pointer}
+.btn:hover{background:rgba(0,113,227,.18);text-decoration:none}
+.btn.solid{background:var(--c);color:#fff}
+.btn.solid:hover{filter:brightness(1.08);background:var(--c)}
+
+.fine{border-top:1px solid var(--line);margin:40px 0 0;padding:18px 0 48px;font-size:13px;color:var(--ink2)}
+.fine p{margin:0 0 8px}
+
+@media (max-width:700px){
+  .hero{padding-top:26px}
+  .hero-grid{grid-template-columns:1fr 104px;gap:14px;align-items:start}
+  .hero img{width:104px;height:104px}
+  .lede{font-size:17px}
+  .mapbox{height:360px;border-radius:18px}
+  .card{grid-template-columns:30px minmax(0,1fr);padding:18px 16px;gap:2px 12px}
+  .week .pm{display:none}
+  .weekcap{display:block}
+  .num{width:28px;height:28px;font-size:13px}
+  .card h3{font-size:21px}
+  .dist{grid-column:2;grid-row:auto;text-align:left;padding:0;font-size:15px;white-space:normal}
+  .addr,.tonight,.style,.week,.note,.btns{grid-column:2}
+  .week{gap:4px}
+  .week div{font-size:11px;padding:5px 2px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Mexico City &nbsp;/&nbsp; December 19–23, 2026</p>
+        <h1>Ramen after 9&nbsp;pm</h1>
+        <p class="lede" id="lede"></p>
+        <div class="status" id="status" hidden><span class="dot"></span><span id="statusText"></span></div>
+      </div>
+      <img src="ramen-guy.jpg" width="220" height="220" alt="Illustration of a curly-haired person in glasses and a yellow sweater slurping ramen with chopsticks">
+    </div>
+    <div class="days" id="days" role="group" aria-label="Choose a night"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mapbox"><div id="map" role="region" aria-label="Map of ramen places near the hotel"></div></div>
+  <p class="legend"><b style="color:var(--hotel)">H</b> Le Méridien Mexico City Reforma · lines are walking routes from the hotel · faded pins are closed or close before 9&nbsp;pm on the night you picked</p>
+
+  <h2 id="listTitle">Open late</h2>
+  <p class="sub" id="listSub"></p>
+  <div class="list" id="list"></div>
+
+  <div class="fine">
+    <p>Walking times are route estimates; allow extra time for crossings. Hours are regular local hours: holiday changes and last orders may vary, so check before a long walk. Times are Mexico City time.</p>
+    <p id="checked"></p>
+    <p>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · walking routes via OSRM.</p>
+    <p><a href="../">← Back to the trip page</a></p>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/*DATA-START*/
+const HOTEL = {name:'Le Méridien Mexico City Reforma', addr:'Paseo de la Reforma 69', lat:19.4336413, lon:-99.1543024};
+const CHECKED = 'December 9, 2026';
+const PLACES = [
+ {
+  "id": "deigo",
+  "name": "Deigo Ramen Zona Rosa",
+  "addr": "Hamburgo 70, local A bis",
+  "area": "Juárez (Zona Rosa)",
+  "lat": 19.4270672,
+  "lon": -99.1624379,
+  "style": "Casual and quick: tonkotsu, shoyu, tsukemen (dipping ramen) and a vegan bowl.",
+  "note": "Walk in. The safe bet any night, any hour.",
+  "menu": "https://deigoramen.com.mx/menu/",
+  "site": "https://www.instagram.com/deigoramen/",
+  "siteLabel": "Instagram",
+  "hours": {
+   "sat": "24h",
+   "sun": "24h",
+   "mon": "24h",
+   "tue": "24h",
+   "wed": "24h"
+  },
+  "km": "1.26",
+  "walkMin": 17,
+  "walk": true
+ },
+ {
+  "id": "kaminari",
+  "name": "Kaminari Ramen",
+  "addr": "Copenhague 21",
+  "area": "Juárez (Zona Rosa)",
+  "lat": 19.4272389,
+  "lon": -99.1639018,
+  "style": "Tonkotsu and shoyu ramen, plus sashimi and rice bowls.",
+  "note": "Walk in. Opens at noon.",
+  "menu": "https://1929c2.filesusr.com/ugd/1929c2_15690a471a304035880632f374506e5b.pdf",
+  "site": "https://www.instagram.com/kaminari_ramen_/",
+  "siteLabel": "Instagram",
+  "hours": {
+   "sat": {
+    "open": "12:00",
+    "close": "22:30"
+   },
+   "sun": {
+    "open": "12:00",
+    "close": "20:00"
+   },
+   "mon": {
+    "open": "12:00",
+    "close": "22:30"
+   },
+   "tue": null,
+   "wed": {
+    "open": "12:00",
+    "close": "22:30"
+   }
+  },
+  "km": "1.57",
+  "walkMin": 21,
+  "walk": true
+ },
+ {
+  "id": "wanwan",
+  "name": "Wan Wan Sakaba",
+  "addr": "Londres 209",
+  "area": "Juárez (Zona Rosa)",
+  "style": "A lively Japanese izakaya (pub) where the ramen is the draw: spicy tantanmen and a vegetarian ramen.",
+  "note": "Walk in, or message them on WhatsApp: +52 55 6463 1202.",
+  "menu": "https://flow.page/wanwan",
+  "site": "https://www.instagram.com/wanwansakaba",
+  "siteLabel": "Instagram",
+  "hours": {
+   "sat": {
+    "close": "00:00"
+   },
+   "sun": {
+    "close": "23:00"
+   },
+   "mon": {
+    "close": "23:00"
+   },
+   "tue": {
+    "close": "23:00"
+   },
+   "wed": {
+    "close": "23:00"
+   }
+  },
+  "lat": 19.423748,
+  "lon": -99.167965,
+  "ride": "about 8 min",
+  "km": "2.18",
+  "walkMin": 29,
+  "walk": true
+ },
+ {
+  "id": "aburiya",
+  "name": "Aburiya Ramen",
+  "addr": "Hamburgo 253-C",
+  "area": "Juárez (Zona Rosa)",
+  "style": "Tokyo-style shoyu and miso ramen, and good value.",
+  "note": "Walk in.",
+  "warn": "Sunday it closes at 6 pm, so skip it that night.",
+  "menu": "https://drive.google.com/file/d/15djtjtuMOogG1YTYWh8awaBk6G1-3vqC/view",
+  "site": "https://aburiya.com.mx",
+  "hours": {
+   "sat": {
+    "close": "23:00"
+   },
+   "sun": {
+    "close": "18:00"
+   },
+   "mon": {
+    "close": "23:00"
+   },
+   "tue": {
+    "close": "23:00"
+   },
+   "wed": {
+    "close": "23:00"
+   }
+  },
+  "lat": 19.423647,
+  "lon": -99.170596,
+  "ride": "about 8 min",
+  "km": "2.34",
+  "walkMin": 31,
+  "walk": true
+ },
+ {
+  "id": "tonchin",
+  "name": "Tonchin",
+  "addr": "Paseo de la Reforma 380, ground floor",
+  "area": "Juárez",
+  "query": "Paseo de la Reforma 380, Juárez, Ciudad de México",
+  "style": "A Tokyo ramen brand: rich tonkotsu, with spicy and vegetarian versions. Straight down Reforma from the hotel.",
+  "note": "Takes reservations (OpenTable or 55 5525 8662). Worth booking on Saturday.",
+  "menu": "https://tonchinmx.com/menu",
+  "site": "https://tonchinmx.com",
+  "hours": {
+   "sat": {
+    "close": "23:00",
+    "unsure": true
+   },
+   "sun": {
+    "close": "21:00",
+    "unsure": true
+   },
+   "mon": {
+    "close": "23:00",
+    "unsure": true
+   },
+   "tue": {
+    "close": "23:00",
+    "unsure": true
+   },
+   "wed": {
+    "close": "23:00",
+    "unsure": true
+   }
+  },
+  "lat": 19.4255897,
+  "lon": -99.1693208,
+  "ride": "about 7 min",
+  "km": "1.97",
+  "walkMin": 26,
+  "walk": true
+ },
+ {
+  "id": "rokai",
+  "name": "Rokai Ramen",
+  "addr": "Río Ebro 89",
+  "area": "Cuauhtémoc (behind the Ángel)",
+  "style": "Often called the city's best traditional Japanese ramen. A small counter, and popular.",
+  "note": "Book ahead by phone or WhatsApp: +52 56 3035 4220.",
+  "warn": "Sunday it closes at 7 pm.",
+  "site": "https://www.instagram.com/rokairamen/",
+  "siteLabel": "Instagram",
+  "hours": {
+   "sat": {
+    "open": "13:00",
+    "close": "23:00"
+   },
+   "sun": {
+    "open": "13:00",
+    "close": "19:00"
+   },
+   "mon": {
+    "open": "13:00",
+    "close": "23:00"
+   },
+   "tue": {
+    "open": "13:00",
+    "close": "23:00"
+   },
+   "wed": {
+    "open": "13:00",
+    "close": "23:00"
+   }
+  },
+  "lat": 19.428765,
+  "lon": -99.169513,
+  "ride": "about 10 min",
+  "km": "1.99",
+  "walkMin": 27,
+  "walk": true
+ },
+ {
+  "id": "soop",
+  "name": "Sōōp Noodle Bar",
+  "addr": "Orizaba 96",
+  "area": "Roma Norte",
+  "style": "A stylish ramen counter with a speakeasy bar hidden at the back. Pricier: about 300–390 pesos a bowl.",
+  "note": "Small room; book on OpenTable.",
+  "site": "https://soopramen.com",
+  "hours": {
+   "sat": {
+    "close": "00:00",
+    "unsure": true
+   },
+   "sun": {
+    "close": "21:00",
+    "unsure": true
+   },
+   "mon": {
+    "close": "22:00",
+    "unsure": true
+   },
+   "tue": {
+    "close": "22:00",
+    "unsure": true
+   },
+   "wed": {
+    "close": "22:00",
+    "unsure": true
+   }
+  },
+  "lat": 19.419028,
+  "lon": -99.159742,
+  "ride": "about 12 min",
+  "km": "2.12",
+  "walkMin": 29,
+  "walk": true
+ },
+ {
+  "id": "yamasan",
+  "name": "Yamasan Ramen House",
+  "addr": "Av. Tamaulipas 103",
+  "area": "Hipódromo Condesa",
+  "style": "Miso-forward ramen; signatures include a Texas brisket miso ramen.",
+  "note": "Book on OpenTable or call 55 5211 7847.",
+  "menu": "https://yamasan.mx/#menu",
+  "site": "https://www.instagram.com/yamasanramenoficial/",
+  "siteLabel": "Instagram",
+  "hours": {
+   "sat": {
+    "close": "22:30",
+    "unsure": true
+   },
+   "sun": {
+    "close": "19:30",
+    "unsure": true
+   },
+   "mon": {
+    "close": "22:30",
+    "unsure": true
+   },
+   "tue": {
+    "close": "22:30",
+    "unsure": true
+   },
+   "wed": {
+    "close": "22:30",
+    "unsure": true
+   }
+  },
+  "lat": 19.410739,
+  "lon": -99.175037,
+  "ride": "15–20 min",
+  "km": "4.16",
+  "walkMin": 55,
+  "walk": false
+ },
+ {
+  "id": "send",
+  "name": "Send Ramen",
+  "addr": "Iztaccíhuatl 26",
+  "area": "Hipódromo Condesa",
+  "style": "A small counter for tonkotsu and shoyu.",
+  "note": "Book on OpenTable.",
+  "hours": {
+   "sat": {
+    "open": "12:00",
+    "close": "22:00",
+    "unsure": true
+   },
+   "sun": {
+    "open": "12:00",
+    "close": "22:00",
+    "unsure": true
+   },
+   "mon": {
+    "open": "12:00",
+    "close": "22:00",
+    "unsure": true
+   },
+   "tue": {
+    "open": "12:00",
+    "close": "22:00",
+    "unsure": true
+   },
+   "wed": {
+    "open": "12:00",
+    "close": "22:00",
+    "unsure": true
+   }
+  },
+  "lat": 19.409322,
+  "lon": -99.168763,
+  "ride": "about 18 min",
+  "km": "3.46",
+  "walkMin": 46,
+  "walk": false
+ }
+];
+const ROUTES = {"deigo":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154363,19.433483],[-99.154337,19.433456],[-99.154258,19.43338],[-99.15422,19.433338],[-99.154154,19.433304],[-99.154078,19.433264],[-99.154064,19.433246],[-99.154054,19.433229],[-99.154031,19.433189],[-99.154095,19.433119],[-99.154178,19.433029],[-99.154209,19.432974],[-99.154235,19.432868],[-99.154272,19.432795],[-99.154349,19.432709],[-99.154417,19.432641],[-99.154385,19.432588],[-99.154451,19.432554],[-99.154523,19.432522],[-99.154541,19.432541],[-99.154794,19.432543],[-99.15494,19.43256],[-99.155058,19.432596],[-99.155192,19.4326],[-99.156606,19.431941],[-99.156683,19.431906],[-99.156784,19.431861],[-99.157831,19.431406],[-99.157943,19.431348],[-99.158004,19.431314],[-99.158076,19.431291],[-99.158238,19.431223],[-99.158374,19.431134],[-99.158536,19.430979],[-99.159171,19.430622],[-99.159805,19.430266],[-99.159889,19.430108],[-99.159928,19.430042],[-99.159948,19.430009],[-99.159988,19.429937],[-99.160009,19.429938],[-99.160048,19.429939],[-99.16022,19.429942],[-99.16069,19.42891],[-99.160806,19.428655],[-99.160823,19.428617],[-99.160833,19.428596],[-99.160884,19.428484],[-99.161137,19.427928],[-99.161758,19.427632],[-99.162542,19.427266]],"kaminari":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154442,19.433505],[-99.154457,19.433511],[-99.154488,19.433521],[-99.154516,19.433549],[-99.154527,19.433609],[-99.154491,19.433804],[-99.154532,19.43381],[-99.154588,19.433818],[-99.154696,19.433833],[-99.154738,19.433839],[-99.154769,19.433844],[-99.154804,19.433639],[-99.154842,19.433613],[-99.154944,19.433584],[-99.155022,19.433548],[-99.155102,19.433501],[-99.15516,19.433443],[-99.155222,19.433366],[-99.155276,19.433257],[-99.155311,19.433157],[-99.155358,19.433077],[-99.15541,19.433027],[-99.156825,19.432371],[-99.156922,19.432328],[-99.157003,19.432291],[-99.157826,19.431882],[-99.158258,19.431672],[-99.15835,19.431643],[-99.158385,19.431642],[-99.158448,19.431608],[-99.158501,19.431587],[-99.158605,19.431554],[-99.158732,19.431513],[-99.15883,19.431512],[-99.158902,19.431516],[-99.158915,19.431499],[-99.158946,19.431482],[-99.159094,19.431441],[-99.159212,19.431408],[-99.159241,19.431356],[-99.159266,19.431317],[-99.159312,19.431227],[-99.159371,19.431106],[-99.159431,19.430984],[-99.159524,19.430769],[-99.159587,19.430671],[-99.159628,19.430653],[-99.15972,19.430627],[-99.159944,19.430504],[-99.159994,19.430485],[-99.16006,19.430455],[-99.160105,19.430435],[-99.160122,19.430388],[-99.160176,19.430211],[-99.160184,19.430195],[-99.160197,19.430181],[-99.160257,19.430152],[-99.160273,19.430091],[-99.160287,19.430036],[-99.160298,19.430001],[-99.160314,19.429947],[-99.16034,19.429954],[-99.160905,19.429689],[-99.160931,19.429677],[-99.161329,19.42949],[-99.161366,19.429472],[-99.161404,19.429455],[-99.161432,19.429442],[-99.161476,19.429421],[-99.161856,19.429243],[-99.162225,19.42907],[-99.162397,19.428989],[-99.162429,19.428974],[-99.162463,19.428958],[-99.162496,19.428942],[-99.162541,19.428921],[-99.162995,19.428708],[-99.163039,19.428682],[-99.163068,19.428652],[-99.163145,19.428511],[-99.163187,19.428455],[-99.163256,19.428386],[-99.163324,19.428332],[-99.163348,19.428311],[-99.163418,19.428279],[-99.163491,19.428247],[-99.163529,19.428237],[-99.163542,19.428233],[-99.163624,19.428221],[-99.163695,19.428217],[-99.163778,19.428219],[-99.163838,19.428227],[-99.163885,19.428236],[-99.163928,19.428242],[-99.163965,19.428241],[-99.163996,19.428233],[-99.164162,19.428155],[-99.164192,19.428141],[-99.164205,19.428135],[-99.164455,19.428017],[-99.164757,19.427875],[-99.164793,19.427858],[-99.164825,19.427843],[-99.164447,19.427116],[-99.164344,19.426917],[-99.163887,19.427138]],"wanwan":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154442,19.433505],[-99.154457,19.433511],[-99.154488,19.433521],[-99.154516,19.433549],[-99.154527,19.433609],[-99.154491,19.433804],[-99.154532,19.43381],[-99.154588,19.433818],[-99.154696,19.433833],[-99.154738,19.433839],[-99.154769,19.433844],[-99.154804,19.433639],[-99.154842,19.433613],[-99.154944,19.433584],[-99.155022,19.433548],[-99.155102,19.433501],[-99.15516,19.433443],[-99.155222,19.433366],[-99.155276,19.433257],[-99.155311,19.433157],[-99.155358,19.433077],[-99.15541,19.433027],[-99.156825,19.432371],[-99.156922,19.432328],[-99.157003,19.432291],[-99.157826,19.431882],[-99.158258,19.431672],[-99.15835,19.431643],[-99.158385,19.431642],[-99.158448,19.431608],[-99.158501,19.431587],[-99.158605,19.431554],[-99.158732,19.431513],[-99.15883,19.431512],[-99.158902,19.431516],[-99.158915,19.431499],[-99.158946,19.431482],[-99.159094,19.431441],[-99.159212,19.431408],[-99.159241,19.431356],[-99.159266,19.431317],[-99.159312,19.431227],[-99.159371,19.431106],[-99.159431,19.430984],[-99.159524,19.430769],[-99.159587,19.430671],[-99.159628,19.430653],[-99.15972,19.430627],[-99.159944,19.430504],[-99.159994,19.430485],[-99.16006,19.430455],[-99.160105,19.430435],[-99.160122,19.430388],[-99.160176,19.430211],[-99.160184,19.430195],[-99.160197,19.430181],[-99.160257,19.430152],[-99.160273,19.430091],[-99.160287,19.430036],[-99.160298,19.430001],[-99.160314,19.429947],[-99.16034,19.429954],[-99.160905,19.429689],[-99.160931,19.429677],[-99.161329,19.42949],[-99.161366,19.429472],[-99.161404,19.429455],[-99.161432,19.429442],[-99.161476,19.429421],[-99.161856,19.429243],[-99.162225,19.42907],[-99.162397,19.428989],[-99.162429,19.428974],[-99.162463,19.428958],[-99.162496,19.428942],[-99.162541,19.428921],[-99.162995,19.428708],[-99.163039,19.428682],[-99.163068,19.428652],[-99.163145,19.428511],[-99.163187,19.428455],[-99.163256,19.428386],[-99.163324,19.428332],[-99.163348,19.428311],[-99.163418,19.428279],[-99.163491,19.428247],[-99.163529,19.428237],[-99.163542,19.428233],[-99.163624,19.428221],[-99.163695,19.428217],[-99.163778,19.428219],[-99.163838,19.428227],[-99.163885,19.428236],[-99.163928,19.428242],[-99.163965,19.428241],[-99.163996,19.428233],[-99.164162,19.428155],[-99.164192,19.428141],[-99.164205,19.428135],[-99.164455,19.428017],[-99.164757,19.427875],[-99.164793,19.427858],[-99.164825,19.427843],[-99.164876,19.427819],[-99.164904,19.427806],[-99.165641,19.42746],[-99.165674,19.427444],[-99.165717,19.427424],[-99.166075,19.427255],[-99.166106,19.427241],[-99.166142,19.427224],[-99.166166,19.427213],[-99.166195,19.427199],[-99.166506,19.427054],[-99.166535,19.42704],[-99.166578,19.42702],[-99.166674,19.426975],[-99.166705,19.426954],[-99.166725,19.426927],[-99.166742,19.426874],[-99.166756,19.426811],[-99.166778,19.426742],[-99.166802,19.426678],[-99.166813,19.426656],[-99.166832,19.426619],[-99.16688,19.426538],[-99.166915,19.426482],[-99.166953,19.426433],[-99.167004,19.426382],[-99.167058,19.426336],[-99.167127,19.426286],[-99.167143,19.426273],[-99.167156,19.426252],[-99.167162,19.426233],[-99.167198,19.426217],[-99.167311,19.426166],[-99.167336,19.426154],[-99.167366,19.426158],[-99.167388,19.426156],[-99.167457,19.426134],[-99.167552,19.426117],[-99.16764,19.426109],[-99.167723,19.426112],[-99.167793,19.426119],[-99.167851,19.42613],[-99.167907,19.426146],[-99.167322,19.42502],[-99.168083,19.424661],[-99.167668,19.423868],[-99.167615,19.423767],[-99.1677,19.423727],[-99.167743,19.4238],[-99.167943,19.423707]],"aburiya":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154442,19.433505],[-99.154457,19.433511],[-99.154488,19.433521],[-99.154516,19.433549],[-99.154527,19.433609],[-99.154491,19.433804],[-99.154532,19.43381],[-99.154588,19.433818],[-99.154696,19.433833],[-99.154738,19.433839],[-99.154769,19.433844],[-99.154804,19.433639],[-99.154842,19.433613],[-99.154944,19.433584],[-99.155022,19.433548],[-99.155102,19.433501],[-99.15516,19.433443],[-99.155222,19.433366],[-99.155276,19.433257],[-99.155311,19.433157],[-99.155358,19.433077],[-99.15541,19.433027],[-99.156825,19.432371],[-99.156922,19.432328],[-99.157003,19.432291],[-99.157826,19.431882],[-99.158258,19.431672],[-99.15835,19.431643],[-99.158385,19.431642],[-99.158448,19.431608],[-99.158501,19.431587],[-99.158605,19.431554],[-99.158732,19.431513],[-99.15883,19.431512],[-99.158902,19.431516],[-99.158915,19.431499],[-99.158946,19.431482],[-99.159094,19.431441],[-99.159212,19.431408],[-99.159241,19.431356],[-99.159266,19.431317],[-99.159312,19.431227],[-99.159371,19.431106],[-99.159431,19.430984],[-99.159524,19.430769],[-99.159587,19.430671],[-99.159628,19.430653],[-99.15972,19.430627],[-99.159944,19.430504],[-99.159994,19.430485],[-99.16006,19.430455],[-99.160105,19.430435],[-99.160122,19.430388],[-99.160176,19.430211],[-99.160184,19.430195],[-99.160197,19.430181],[-99.160257,19.430152],[-99.160273,19.430091],[-99.160287,19.430036],[-99.160298,19.430001],[-99.160314,19.429947],[-99.16034,19.429954],[-99.160905,19.429689],[-99.160931,19.429677],[-99.161329,19.42949],[-99.161366,19.429472],[-99.161404,19.429455],[-99.161432,19.429442],[-99.161476,19.429421],[-99.161856,19.429243],[-99.162225,19.42907],[-99.162397,19.428989],[-99.162429,19.428974],[-99.162463,19.428958],[-99.162496,19.428942],[-99.162541,19.428921],[-99.162995,19.428708],[-99.163039,19.428682],[-99.163068,19.428652],[-99.163145,19.428511],[-99.163187,19.428455],[-99.163256,19.428386],[-99.163324,19.428332],[-99.163348,19.428311],[-99.163418,19.428279],[-99.163491,19.428247],[-99.163529,19.428237],[-99.163542,19.428233],[-99.163624,19.428221],[-99.163695,19.428217],[-99.163778,19.428219],[-99.163838,19.428227],[-99.163885,19.428236],[-99.163928,19.428242],[-99.163965,19.428241],[-99.163996,19.428233],[-99.164162,19.428155],[-99.164192,19.428141],[-99.164205,19.428135],[-99.164455,19.428017],[-99.164757,19.427875],[-99.164793,19.427858],[-99.164825,19.427843],[-99.164876,19.427819],[-99.164904,19.427806],[-99.165641,19.42746],[-99.165674,19.427444],[-99.165717,19.427424],[-99.166075,19.427255],[-99.166106,19.427241],[-99.166142,19.427224],[-99.166166,19.427213],[-99.166195,19.427199],[-99.166506,19.427054],[-99.166535,19.42704],[-99.166578,19.42702],[-99.166674,19.426975],[-99.166705,19.426954],[-99.166725,19.426927],[-99.166742,19.426874],[-99.166756,19.426811],[-99.166778,19.426742],[-99.166802,19.426678],[-99.166813,19.426656],[-99.166832,19.426619],[-99.16688,19.426538],[-99.166915,19.426482],[-99.166953,19.426433],[-99.167004,19.426382],[-99.167058,19.426336],[-99.167127,19.426286],[-99.167143,19.426273],[-99.167156,19.426252],[-99.167162,19.426233],[-99.167198,19.426217],[-99.167311,19.426166],[-99.167336,19.426154],[-99.167366,19.426158],[-99.167388,19.426156],[-99.167457,19.426134],[-99.167552,19.426117],[-99.16764,19.426109],[-99.167723,19.426112],[-99.167793,19.426119],[-99.167851,19.42613],[-99.167907,19.426146],[-99.167976,19.426165],[-99.168022,19.426182],[-99.168047,19.426194],[-99.168104,19.426221],[-99.168134,19.426232],[-99.168182,19.42624],[-99.168229,19.426236],[-99.168697,19.42602],[-99.168743,19.425999],[-99.168774,19.425984],[-99.168811,19.425967],[-99.168845,19.425951],[-99.169591,19.425605],[-99.169632,19.425585],[-99.169663,19.425567],[-99.170054,19.425381],[-99.170074,19.425372],[-99.170114,19.425353],[-99.170163,19.42533],[-99.170181,19.425321],[-99.169858,19.424721],[-99.169834,19.424672],[-99.169816,19.424633],[-99.169526,19.424069],[-99.170562,19.423582]],"tonchin":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154442,19.433505],[-99.154457,19.433511],[-99.154488,19.433521],[-99.154516,19.433549],[-99.154527,19.433609],[-99.154491,19.433804],[-99.154532,19.43381],[-99.154588,19.433818],[-99.154696,19.433833],[-99.154738,19.433839],[-99.154769,19.433844],[-99.154804,19.433639],[-99.154842,19.433613],[-99.154944,19.433584],[-99.155022,19.433548],[-99.155102,19.433501],[-99.15516,19.433443],[-99.155222,19.433366],[-99.155276,19.433257],[-99.155311,19.433157],[-99.155358,19.433077],[-99.15541,19.433027],[-99.156825,19.432371],[-99.156922,19.432328],[-99.157003,19.432291],[-99.157826,19.431882],[-99.158258,19.431672],[-99.15835,19.431643],[-99.158385,19.431642],[-99.158448,19.431608],[-99.158501,19.431587],[-99.158605,19.431554],[-99.158732,19.431513],[-99.15883,19.431512],[-99.158902,19.431516],[-99.158915,19.431499],[-99.158946,19.431482],[-99.159094,19.431441],[-99.159212,19.431408],[-99.159241,19.431356],[-99.159266,19.431317],[-99.159312,19.431227],[-99.159371,19.431106],[-99.159431,19.430984],[-99.159524,19.430769],[-99.159587,19.430671],[-99.159628,19.430653],[-99.15972,19.430627],[-99.159944,19.430504],[-99.159994,19.430485],[-99.16006,19.430455],[-99.160105,19.430435],[-99.160122,19.430388],[-99.160176,19.430211],[-99.160184,19.430195],[-99.160197,19.430181],[-99.160257,19.430152],[-99.160273,19.430091],[-99.160287,19.430036],[-99.160298,19.430001],[-99.160314,19.429947],[-99.16034,19.429954],[-99.160905,19.429689],[-99.160931,19.429677],[-99.161329,19.42949],[-99.161366,19.429472],[-99.161404,19.429455],[-99.161432,19.429442],[-99.161476,19.429421],[-99.161856,19.429243],[-99.162225,19.42907],[-99.162397,19.428989],[-99.162429,19.428974],[-99.162463,19.428958],[-99.162496,19.428942],[-99.162541,19.428921],[-99.162995,19.428708],[-99.163039,19.428682],[-99.163068,19.428652],[-99.163145,19.428511],[-99.163187,19.428455],[-99.163256,19.428386],[-99.163324,19.428332],[-99.163348,19.428311],[-99.163418,19.428279],[-99.163491,19.428247],[-99.163529,19.428237],[-99.163542,19.428233],[-99.163624,19.428221],[-99.163695,19.428217],[-99.163778,19.428219],[-99.163838,19.428227],[-99.163885,19.428236],[-99.163928,19.428242],[-99.163965,19.428241],[-99.163996,19.428233],[-99.164162,19.428155],[-99.164192,19.428141],[-99.164205,19.428135],[-99.164455,19.428017],[-99.164757,19.427875],[-99.164793,19.427858],[-99.164825,19.427843],[-99.164876,19.427819],[-99.164904,19.427806],[-99.165641,19.42746],[-99.165674,19.427444],[-99.165717,19.427424],[-99.166075,19.427255],[-99.166106,19.427241],[-99.166142,19.427224],[-99.166166,19.427213],[-99.166195,19.427199],[-99.166506,19.427054],[-99.166535,19.42704],[-99.166578,19.42702],[-99.166674,19.426975],[-99.166705,19.426954],[-99.166725,19.426927],[-99.166742,19.426874],[-99.166756,19.426811],[-99.166778,19.426742],[-99.166802,19.426678],[-99.166813,19.426656],[-99.166832,19.426619],[-99.16688,19.426538],[-99.166915,19.426482],[-99.166953,19.426433],[-99.167004,19.426382],[-99.167058,19.426336],[-99.167127,19.426286],[-99.167143,19.426273],[-99.167156,19.426252],[-99.167162,19.426233],[-99.167198,19.426217],[-99.167311,19.426166],[-99.167336,19.426154],[-99.167366,19.426158],[-99.167388,19.426156],[-99.167457,19.426134],[-99.167552,19.426117],[-99.16764,19.426109],[-99.167723,19.426112],[-99.167793,19.426119],[-99.167851,19.42613],[-99.167907,19.426146],[-99.167976,19.426165],[-99.168022,19.426182],[-99.168047,19.426194],[-99.168104,19.426221],[-99.168134,19.426232],[-99.168182,19.42624],[-99.168229,19.426236],[-99.168697,19.42602],[-99.168743,19.425999],[-99.168774,19.425984],[-99.168811,19.425967],[-99.168845,19.425951],[-99.16938,19.425703]],"rokai":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154442,19.433505],[-99.154457,19.433511],[-99.154488,19.433521],[-99.154516,19.433549],[-99.154527,19.433609],[-99.154491,19.433804],[-99.154532,19.43381],[-99.154588,19.433818],[-99.154696,19.433833],[-99.154738,19.433839],[-99.154769,19.433844],[-99.154804,19.433639],[-99.154842,19.433613],[-99.154944,19.433584],[-99.155022,19.433548],[-99.155102,19.433501],[-99.15516,19.433443],[-99.155222,19.433366],[-99.155276,19.433257],[-99.155311,19.433157],[-99.155358,19.433077],[-99.15541,19.433027],[-99.156825,19.432371],[-99.156922,19.432328],[-99.157003,19.432291],[-99.157826,19.431882],[-99.158258,19.431672],[-99.15835,19.431643],[-99.158385,19.431642],[-99.158448,19.431608],[-99.158501,19.431587],[-99.158605,19.431554],[-99.158732,19.431513],[-99.15883,19.431512],[-99.158902,19.431516],[-99.158915,19.431499],[-99.158946,19.431482],[-99.159094,19.431441],[-99.159212,19.431408],[-99.159209,19.431419],[-99.15924,19.43141],[-99.159312,19.431395],[-99.159539,19.431328],[-99.159617,19.431306],[-99.159695,19.431279],[-99.159727,19.431247],[-99.159748,19.43123],[-99.159755,19.431204],[-99.159763,19.43116],[-99.159771,19.431119],[-99.159786,19.431067],[-99.159807,19.431016],[-99.159836,19.430969],[-99.159886,19.430898],[-99.159943,19.430845],[-99.160117,19.430726],[-99.16091,19.430352],[-99.161052,19.430285],[-99.161668,19.429995],[-99.162141,19.429772],[-99.162261,19.429715],[-99.162755,19.429483],[-99.163183,19.429281],[-99.163221,19.429267],[-99.163277,19.429258],[-99.163352,19.429262],[-99.163397,19.429269],[-99.163441,19.429282],[-99.163551,19.429318],[-99.163607,19.429333],[-99.163681,19.429343],[-99.163749,19.429352],[-99.163811,19.429353],[-99.163871,19.429348],[-99.16395,19.42931],[-99.164023,19.429275],[-99.164092,19.429216],[-99.164142,19.429161],[-99.164185,19.429091],[-99.164223,19.429011],[-99.164257,19.428915],[-99.164277,19.428834],[-99.164293,19.428794],[-99.16431,19.428773],[-99.164326,19.428755],[-99.164373,19.428725],[-99.165047,19.428407],[-99.165094,19.428385],[-99.16517,19.428349],[-99.166399,19.42777],[-99.166422,19.427759],[-99.167104,19.427437],[-99.167155,19.427432],[-99.167188,19.427437],[-99.167205,19.427443],[-99.167259,19.427469],[-99.167339,19.427516],[-99.167425,19.427553],[-99.167532,19.427584],[-99.167632,19.427598],[-99.167726,19.427597],[-99.167765,19.427602],[-99.167804,19.42762],[-99.167911,19.427758],[-99.167928,19.427785],[-99.167958,19.427821],[-99.167979,19.427846],[-99.16809,19.427797],[-99.168318,19.428211],[-99.168375,19.42832],[-99.168552,19.42865],[-99.169229,19.428345],[-99.169455,19.428791]],"soop":[[-99.154259,19.433562],[-99.154383,19.433503],[-99.154363,19.433483],[-99.154337,19.433456],[-99.154258,19.43338],[-99.15422,19.433338],[-99.154154,19.433304],[-99.154078,19.433264],[-99.154064,19.433246],[-99.154054,19.433229],[-99.154031,19.433189],[-99.154095,19.433119],[-99.154178,19.433029],[-99.154209,19.432974],[-99.154235,19.432868],[-99.154272,19.432795],[-99.154349,19.432709],[-99.154417,19.432641],[-99.154385,19.432588],[-99.154451,19.432554],[-99.154176,19.432042],[-99.154125,19.431922],[-99.154645,19.430533],[-99.154674,19.430456],[-99.154944,19.429735],[-99.155,19.429586],[-99.155313,19.42875],[-99.155352,19.428646],[-99.155381,19.428566],[-99.155398,19.428523],[-99.155436,19.428421],[-99.155725,19.427649],[-99.155796,19.427457],[-99.155914,19.427143],[-99.155955,19.427034],[-99.156318,19.426063],[-99.156536,19.425481],[-99.15654,19.425429],[-99.156524,19.425375],[-99.156503,19.425335],[-99.156476,19.425283],[-99.156419,19.425172],[-99.156324,19.424961],[-99.156244,19.424646],[-99.156102,19.424089],[-99.156036,19.423827],[-99.156999,19.423608],[-99.156598,19.422006],[-99.157342,19.421835],[-99.15808,19.421656],[-99.158766,19.421491],[-99.159256,19.421381],[-99.159503,19.421322],[-99.159967,19.421216],[-99.159961,19.42119],[-99.160025,19.421175],[-99.160174,19.421141],[-99.16016,19.421092],[-99.160209,19.420895],[-99.160254,19.420818],[-99.16033,19.420803],[-99.16029,19.420631],[-99.160278,19.420581],[-99.160203,19.420598],[-99.160228,19.420566],[-99.16024,19.420544],[-99.160244,19.420519],[-99.160104,19.419871],[-99.159926,19.419147],[-99.159887,19.418995]]};
+/*DATA-END*/
+
+const NIGHTS = [
+  {key:'sat', date:'2026-12-19', label:'Sat 19'},
+  {key:'sun', date:'2026-12-20', label:'Sun 20'},
+  {key:'mon', date:'2026-12-21', label:'Mon 21'},
+  {key:'tue', date:'2026-12-22', label:'Tue 22'},
+  {key:'wed', date:'2026-12-23', label:'Wed 23'},
+];
+const COLORS = ['#a8381f','#0e6b74','#7a4fd0','#c2410c','#15803d','#b4235a','#1d4ed8','#8a6d00','#0f766e','#9d174d'];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Mexico City clock (?date=2026-12-21&time=22:10 to test) */
+function cdmxNow(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('date')) { const [h,m] = (q.get('time')||'21:30').split(':').map(Number); return {date:q.get('date'), min:h*60+m}; }
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {date:`${p.year}-${p.month}-${p.day}`, min:+p.hour*60 + +p.minute};
+}
+const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+function fmt(t){
+  if (t === '24:00' || t === '00:00') return 'midnight';
+  let [h,m] = t.split(':').map(Number); const ap = h>=12 && h<24 ? 'pm' : 'am'; h = h%12 || 12;
+  return m ? `${h}:${String(m).padStart(2,'0')} ${ap}` : `${h} ${ap}`;
+}
+/* hours entry: null = closed, '24h', or {open:'13:00', close:'22:30', unsure?:true} (close may pass midnight) */
+/* opening time is often unpublished: assume noon for the arithmetic, and never claim "open now" before 5 pm on that basis */
+function closeMin(h){ if (!h || h==='24h') return h ? 9999 : -1; let c = toMin(h.close), o = toMin(h.open || '12:00'); if (c <= o) c += 1440; return c; }
+function lateOn(p, key){ const h = p.hours[key]; return h === '24h' || (h && closeMin(h) > 21*60); }
+function hoursText(h){ if (!h) return 'Closed'; if (h==='24h') return 'Open 24 hours'; return `Until ${fmt(h.close)}`; }
+/* week cells: on phones the " pm" is hidden (a caption says so); am times keep theirs */
+function shortText(h){ if (!h) return 'Closed'; if (h==='24h') return '24 h'; const t = fmt(h.close); const q = h.unsure ? '?' : '';
+  if (t === 'midnight') return 'midnight' + q; return t.endsWith(' pm') ? t.slice(0,-3) + '<span class="pm"> pm</span>' + q : t + q; }
+function openNow(p, key, min){
+  const within = (h, m) => h && (h==='24h' || (m >= (h.open ? toMin(h.open) : 17*60) && m < closeMin(h)));
+  const i = NIGHTS.findIndex(n => n.key === key);
+  /* after midnight, a place may still be open from the night before */
+  return within(p.hours[key], min) || (i > 0 && within(p.hours[NIGHTS[i-1].key], min + 1440));
+}
+
+const now = cdmxNow();
+let sel = (NIGHTS.find(n => n.date === now.date) || NIGHTS.find(n => n.date > now.date) || NIGHTS[0]).key;
+let selPlace = null;
+PLACES.forEach((p,i) => p.c = COLORS[i % COLORS.length]);
+
+const walkable = PLACES.filter(p => p.walkMin <= 21);
+document.getElementById('lede').innerHTML = `<b>${PLACES.length} ramen places</b> open past 9&nbsp;pm, ${walkable.length} of them within a 20-minute walk of Le Méridien Mexico City Reforma.`;
+document.getElementById('checked').textContent = `Hours checked ${CHECKED}.`;
+
+function dirs(p, mode){ return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(HOTEL.lat+','+HOTEL.lon)}&destination=${encodeURIComponent(p.name+', '+p.addr+', Ciudad de México')}&travelmode=${mode}`; }
+function uber(p){ return `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lon}&dropoff[nickname]=${encodeURIComponent(p.name)}&dropoff[formatted_address]=${encodeURIComponent(p.addr+', Ciudad de México')}`; }
+
+function renderDays(){
+  document.getElementById('days').innerHTML = NIGHTS.map(n => {
+    const count = PLACES.filter(p => lateOn(p, n.key)).length;
+    const tag = n.date === now.date ? '<span class="tg">Tonight</span>' : '';
+    return `<button class="day" aria-pressed="${n.key===sel}" data-k="${n.key}">${tag}<b>${n.label}</b><small>${count} open late</small></button>`;
+  }).join('');
+}
+
+function renderList(){
+  const n = NIGHTS.find(x => x.key === sel);
+  const isToday = n.date === now.date;
+  const rows = PLACES.map((p,i) => ({p, i, late: lateOn(p, sel)}))
+    .sort((a,b) => (b.late - a.late) || ((a.p.walkMin ?? 99) - (b.p.walkMin ?? 99)));
+  const openCount = rows.filter(r => r.late).length;
+  document.getElementById('listTitle').textContent = isToday ? 'Open late tonight' : `Open late on ${n.label.replace(' ', ' Dec ')}`;
+  document.getElementById('listSub').textContent = `${openCount} of ${PLACES.length} are open past 9 pm that night. Tap a number on the map to jump to it.`;
+  document.getElementById('list').innerHTML = rows.map(({p,i,late}) => {
+    const h = p.hours[sel];
+    const live = isToday && openNow(p, sel, now.min) ? '<span class="open">Open now</span>' : '';
+    const dist = p.walk ? `${p.walkMin} min walk / ${p.km} km` + (p.ride ? ` · ${p.ride} by Uber` : '') : `${p.ride} by Uber · ${p.km} km`;
+    const week = NIGHTS.map(x => { const hh = p.hours[x.key]; return `<div class="${hh?'':'x'} ${x.key===sel?'cur':''}">${x.label.split(' ')[0]}<b>${shortText(hh)}</b></div>`; }).join('');
+    const links = [];
+    if (p.walk) links.push(`<a class="btn solid" target="_blank" rel="noopener" href="${dirs(p,'walking')}">Walking directions ↗</a>`);
+    links.push(`<a class="btn ${p.walk?'':'solid'}" target="_blank" rel="noopener" href="${uber(p)}">Uber ↗</a>`);
+    if (!p.walk) links.push(`<a class="btn" target="_blank" rel="noopener" href="${dirs(p,'driving')}">Directions ↗</a>`);
+    if (p.menu) links.push(`<a class="btn" target="_blank" rel="noopener" href="${esc(p.menu)}">Menu ↗</a>`);
+    if (p.site) links.push(`<a class="btn" target="_blank" rel="noopener" href="${esc(p.site)}">${esc(p.siteLabel || 'Website')} ↗</a>`);
+    return `<article class="card ${late?'':'closed'} ${selPlace===i?'sel':''}" id="p${i}" style="--c:${p.c}">
+      <div class="num">${i+1}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="dist">${esc(dist)}</div>
+      <div class="addr">${esc(p.addr)}${p.area?', '+esc(p.area):''}</div>
+      <div class="tonight">${late ? esc(hoursText(h)) : (h ? `Closes ${fmt(h.close)}: too early` : 'Closed that night')}${live}</div>
+      ${p.style ? `<div class="style">${esc(p.style)}</div>` : ''}
+      <div class="weekcap">Closes (pm) each night</div>
+      <div class="week" aria-label="Closing time each night">${week}</div>
+      ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
+      ${p.warn ? `<div class="note warn">${esc(p.warn)}</div>` : ''}
+      ${Object.values(p.hours).some(x => x && x.unsure) ? `<div class="note">? Hours from listing sites, not the restaurant's own. Check its Instagram or Google before going.</div>` : ''}
+      <div class="btns">${links.join('')}</div>
+    </article>`;
+  }).join('');
+}
+
+/* map */
+let map, markers = [], lines = [];
+function initMap(){
+  if (!window.L) { document.querySelector('.mapbox').style.display='none'; return; }
+  map = L.map('map', {scrollWheelZoom:false, zoomControl:true, attributionControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:19, className:'tiles', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const hIcon = L.divIcon({className:'', html:'<div class="pin h">H</div>', iconSize:[30,30], iconAnchor:[15,15]});
+  L.marker([HOTEL.lat, HOTEL.lon], {icon:hIcon, title:HOTEL.name, zIndexOffset:1000}).addTo(map).bindTooltip(HOTEL.name);
+  const pts = [[HOTEL.lat, HOTEL.lon]];
+  PLACES.forEach((p,i) => {
+    pts.push([p.lat,p.lon]);
+    if (ROUTES[p.id]) lines[i] = L.polyline(ROUTES[p.id].map(([x,y]) => [y,x]), {color:p.c, weight:4, opacity:.85, dashArray: i%2 ? '6 7' : null, opacity: .85}).addTo(map);
+    markers[i] = L.marker([p.lat,p.lon], {icon:pinIcon(p,i), title:p.name}).addTo(map)
+      .bindTooltip(p.name).on('click', () => pick(i, true));
+  });
+  map.fitBounds(pts, {padding:[34,34]});
+}
+function pinIcon(p,i){
+  const cls = (lateOn(p, sel) ? '' : ' off') + (selPlace===i ? ' sel' : '');
+  return L.divIcon({className:'', html:`<div class="pin${cls}" style="background:${p.c}">${i+1}</div>`, iconSize:[30,30], iconAnchor:[15,15]});
+}
+function paintMap(){
+  if (!map) return;
+  PLACES.forEach((p,i) => {
+    markers[i].setIcon(pinIcon(p,i));
+    if (lines[i]) lines[i].setStyle({opacity: lateOn(p, sel) ? .85 : .2});
+  });
+}
+function pick(i, scroll){
+  selPlace = i; renderList(); paintMap();
+  if (scroll) document.getElementById('p'+i).scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function statusLine(){
+  const n = NIGHTS.find(x => x.date === now.date);
+  const el = document.getElementById('status');
+  if (!n) { el.hidden = true; return; }
+  const open = PLACES.filter(p => openNow(p, n.key, now.min));
+  el.hidden = false;
+  document.getElementById('statusText').textContent = open.length ? `${open.length} open right now` : 'Nothing open right now';
+}
+
+document.getElementById('days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b) return;
+  sel = b.dataset.k; selPlace = null; renderDays(); renderList(); paintMap();
+});
+renderDays(); renderList(); statusLine(); initMap();
+</script>
+</body>
+</html>
