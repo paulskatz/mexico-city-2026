@@ -407,7 +407,7 @@ const MENUS = {
   rosetta:{name:'Panadería Rosetta', cuisine:'Sourdough bakery', url:'https://www.panaderiarosetta.mx/menu', iframe:false,
     blurb:'Elena Reygadas’s much-loved bakery: the guava roll, conchas and slow-fermented loaves. Go early, before the favourites sell out.', address:'Colima 179, Roma Norte'},
   lardo:{name:'Lardo', cuisine:'Mediterranean-leaning, plates to share', url:'https://lardo.com.mx/menu.html', image:'https://lardo.com.mx/img/menu-lardo.jpg', iframe:false,
-    blurb:'Reygadas’s relaxed Condesa restaurant with a wood oven and comforting plates to share.', address:'Agustín Melgar 6, Condesa'},
+    blurb:'Reygadas’s relaxed Condesa restaurant with a wood oven and comforting plates to share.', address:'Mazatlán 5, Condesa (corner of Agustín Melgar)'},
   lingling:{name:'Ling Ling', cuisine:'Asian fusion · dim sum, robata, sushi', url:'https://linglingmexico.hakkasangroup.com/en/menu/', iframe:true,
     blurb:'Hakkasan Group’s izakaya-style restaurant on the 56th floor, with sweeping city views.', address:'Paseo de la Reforma 509, floor 56'},
   parole:{name:'Parole Polanco', cuisine:'Coastal Italian · seafood, fresh pasta & risotto', url:'https://7dac27.filesusr.com/ugd/7dac27_55203eaf2d3a4f57bdd3e47dce29c271.pdf', iframe:true,
@@ -541,7 +541,13 @@ const DAYS = [
    {s:'10:15', title:'Depart hotel by Uber to Calle Colima / Panadería Rosetta', note:'A morning of shopping and exploring Roma and Condesa.', minor:true},
    {s:'10:30', title:'Panadería Rosetta', note:'Coffee and a warm rol de guayaba, then cross the street to browse 180º Shop (Colima 180).', place:'Panadería Rosetta, Colima 179, Roma Norte, Ciudad de México', menu:'rosetta'},
    {s:'11:00', title:'Stroll west through Roma Norte', note:'Along Calle Colima and Calle Tabasco. Stops: ZII ROPA (Tabasco 61) and Kloer Boutique (Colima 370).', place:'Calle Colima 370, Roma Norte, Ciudad de México', video2:'roma'},
-   {s:'12:00', display:'12:00 or 1:00 PM', title:'Lunch / brunch at Lardo', note:'Agustín Melgar 6 / Mazatlán 5, Condesa. Booked on OpenTable.', verify:'Check whether the reservation is 12:00 PM or 1:00 PM.', place:'Lardo, Agustín Melgar 6, Condesa, Ciudad de México', menu:'lardo'},
+   {s:'12:50', title:'Walk to Lardo', note:'About 10 minutes west across Avenida Insurgentes into Condesa.', minor:true, walk:'Lardo, Mazatlán 5, Condesa, Ciudad de México'},
+   {s:'13:00', title:'Lively lunch / brunch at Lardo', host:'Reserved on OpenTable · table for 7', note:'Mazatlán 5, at the corner of Agustín Melgar, Condesa.', place:'Lardo, Mazatlán 5, Condesa, Ciudad de México', menu:'lardo',
+     facts:{
+       'Reservation':'1:00 PM · table for 7 · OpenTable app',
+       'Address':'Mazatlán No. 5, Col. Condesa (corner of Agustín Melgar)',
+       'Good to know':'15-minute grace period. Call the restaurant if you will be later than 1:15 PM.'
+     }},
    {s:'14:30', title:'Stroll Parque México and Avenida Amsterdam', note:'Then back to the hotel to get ready.', place:'Parque México, Condesa, Ciudad de México'},
    {s:'16:15', title:'Meet in lobby', minor:true},
    {s:'16:20', title:'Depart hotel for dinner', minor:true},
