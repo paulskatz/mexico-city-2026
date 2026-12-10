@@ -226,19 +226,24 @@ const PLACES = [
   "siteLabel": "Instagram",
   "hours": {
    "sat": {
-    "close": "00:00"
+    "close": "00:00",
+    "unsure": true
    },
    "sun": {
-    "close": "23:00"
+    "close": "23:00",
+    "unsure": true
    },
    "mon": {
-    "close": "23:00"
+    "close": "23:00",
+    "unsure": true
    },
    "tue": {
-    "close": "23:00"
+    "close": "23:00",
+    "unsure": true
    },
    "wed": {
-    "close": "23:00"
+    "close": "23:00",
+    "unsure": true
    }
   },
   "lat": 19.423748,
@@ -525,7 +530,7 @@ let selPlace = null;
 PLACES.forEach((p,i) => p.c = COLORS[i % COLORS.length]);
 
 const walkable = PLACES.filter(p => p.walkMin <= 21);
-document.getElementById('lede').innerHTML = `<b>${PLACES.length} ramen places</b> open past 9&nbsp;pm, ${walkable.length} of them within a 20-minute walk of Le Méridien Mexico City Reforma.`;
+document.getElementById('lede').innerHTML = `<b>${PLACES.length} ramen places</b> open past 9&nbsp;pm, ${walkable.length} of them about a 20-minute walk from Le Méridien Mexico City Reforma.`;
 document.getElementById('checked').textContent = `Hours checked ${CHECKED}.`;
 
 function dirs(p, mode){ return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(HOTEL.lat+','+HOTEL.lon)}&destination=${encodeURIComponent(p.name+', '+p.addr+', Ciudad de México')}&travelmode=${mode}`; }
