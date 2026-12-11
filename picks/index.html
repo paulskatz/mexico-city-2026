@@ -123,14 +123,15 @@ h2{font-size:30px;letter-spacing:-.025em;margin:44px 0 2px;line-height:1.15}
 const CHECKED = 'December 11, 2026';
 const HOTEL = {name:'Le Méridien Mexico City Reforma', lat:19.4336413, lng:-99.1543024};
 const VIDEOS = {
-  roma:  {id:'7faO95yAlF4', title:'Food tour around Roma', by:'Maz, Where To Find Me'},
-  tacos: {id:'SjBX0mLelSA', title:'10 Best Mexico City Tacos', by:'Ways of the World'}
+  roma:  {id:'7faO95yAlF4', short:'Roma tour', title:'Food tour around Roma', by:'Maz of Where To Find Me'},
+  tacos: {id:'SjBX0mLelSA', short:'10 best tacos', title:'10 Best Mexico City Tacos', by:'Ways of the World'},
+  luis:  {id:'L8vLwXpGeKs', short:'72-hour tour', title:'72 Hour Mexico City Food Tour', by:'Picture Perfect Luis'}
 };
 const CATS = [
-  {id:'bakery', name:'Bakery & coffee', color:'#8a5a00', sub:'Start here.'},
+  {id:'bakery', name:'Bakeries & sweets', color:'#8a5a00', sub:'Pastries, coffee, ice cream and churros.'},
   {id:'day', name:'Daytime tacos & street food', color:'#c2410c', sub:'Most are open by mid-morning, good for breakfast or lunch.'},
-  {id:'night', name:'Late-night tacos', color:'#5b3fc4', sub:'Open well past midnight.'},
-  {id:'table', name:'Sit-down restaurants', color:'#0e6b74', sub:'Each one has a Michelin star.'}
+  {id:'night', name:'Late-night tacos', color:'#5b3fc4', sub:'Open until midnight at least, and most much later.'},
+  {id:'table', name:'Sit-down restaurants', color:'#0e6b74', sub:'Proper meals at a table. The starred ones are marked.'}
 ];
 /* hours: Sunday first. unsure: hours come from listing sites, not the place itself. */
 const PLACES = [
@@ -139,7 +140,7 @@ const PLACES = [
    order:'Rol de guayaba (guava roll)', dist:'28 min walk or 5 min drive', plan:'Wed Dec 23, 10:30 AM',
    hours:['07:30-21:30','07:00-22:00','07:00-22:00','07:00-22:00','07:00-22:00','07:00-22:00','07:00-22:00'],
    links:[['Website','https://elenareygadas.com/en/']]},
-  {id:'jennis', cat:'day', name:"Jenni's Quesadillas", gq:"Jenni's Quesadillas, Mérida 83, Roma Norte", addr:'Calle Mérida near Colima, outside the Oxxo, Roma Norte', lat:19.420323, lon:-99.157647, video:'roma', t:3,
+  {id:'jennis', cat:'day', name:"Jenni's Quesadillas", gq:"Jenni's Quesadillas, Mérida 83, Roma Norte", addr:'Calle Mérida near Colima, outside the Oxxo, Roma Norte', lat:19.420323, lon:-99.157647, video:'roma', t:3, also:[['luis',32]],
    recap:'A busy sidewalk stall, known for blue-corn quesadillas made to order.',
    order:'Squash blossom or huitlacoche (corn mushroom) quesadilla', dist:'24 min walk or 5 min drive', pay:'Bring pesos',
    hours:['11:30-18:30','10:00-18:30','10:00-20:30','10:00-18:30','10:00-20:30','10:00-20:30','10:00-20:30'], unsure:true,
@@ -153,7 +154,7 @@ const PLACES = [
    recap:'A street stall that only sets up at night. Small, cheap tacos straight off the grill and the spit.',
    order:'Al pastor and suadero (slow-cooked beef)', dist:'37 min walk or 5 min drive', pay:'Cash only',
    hoursText:'Every night from about 8:30 PM to at least 3 AM', unsure:true},
-  {id:'expendio', cat:'table', name:'Expendio de Maíz', award:'Michelin star', addr:'Av. Yucatán 84, Roma Norte', lat:19.414211, lon:-99.162831, video:'roma', t:16,
+  {id:'expendio', cat:'table', name:'Expendio de Maíz', award:'Michelin star', addr:'Av. Yucatán 84, Roma Norte', lat:19.414211, lon:-99.162831, video:'roma', t:16, also:[['luis',54]],
    recap:'There is no menu. The cooks ask what you like and send out one corn dish after another.',
    order:'Whatever they send', dist:'38 min walk or 7 min drive', pay:'Cash or bank transfer, no cards',
    hours:['09:00-18:00',null,'09:00-19:00','09:00-19:00','09:00-19:00','09:00-20:30','09:00-20:30'],
@@ -181,12 +182,12 @@ const PLACES = [
    recap:'A market counter for slow-cooked lamb. The twist is that the tacos are fried crisp instead of served soft.',
    order:'Tacos dorados de barbacoa, with a cup of consomé', dist:'9 min drive',
    hours:Array(7).fill('09:00-17:00'), unsure:true},
-  {id:'gran-abanico', cat:'day', name:'Taquería El Gran Abanico', addr:'Gutiérrez Nájera s/n, Tránsito', lat:19.4149633, lon:-99.130241, video:'tacos', t:122,
+  {id:'gran-abanico', cat:'day', name:'Taquería El Gran Abanico', addr:'Gutiérrez Nájera s/n, Tránsito', lat:19.4149633, lon:-99.130241, video:'tacos', t:122, also:[['luis',198]],
    recap:'The carnitas place locals recommend: big, busy and far from the tourist areas.',
    order:'Carnitas de maciza (lean pork)', dist:'8 min drive', pay:'Cash only',
    hours:Array(7).fill('09:30-18:00'),
    note:'Maciza is the plain lean meat. Most other names on the menu are organ cuts, so keep a translation app handy.'},
-  {id:'los-especiales', cat:'day', name:'Los Especiales', addr:'Av. Madero 71, Centro', lat:19.4331589, lon:-99.13459, video:'tacos', t:813,
+  {id:'los-especiales', cat:'day', name:'Los Especiales', addr:'Av. Madero 71, Centro', lat:19.4331589, lon:-99.13459, video:'tacos', t:813, also:[['luis',165]],
    recap:'Basket tacos: soft, already made, gloriously messy and about 10 pesos each. Eat standing up, steps from the Zócalo.',
    order:'One each of potato, bean and chicharrón', dist:'31 min walk or 6 min drive', pay:'Cash only',
    hours:Array(7).fill('09:00-21:00')},
@@ -222,6 +223,44 @@ const PLACES = [
    order:'Al pastor', dist:'10 min drive', pay:'Cards accepted',
    hours:['13:00-01:00','13:00-03:00','13:00-03:00','13:00-03:00','13:00-03:00','13:00-05:00','13:00-05:00'], unsure:true,
    links:[['Website','https://elvilsito.com']]},
+  {id:'helado-bonito', cat:'bakery', name:'Helado Bonito', addr:'Querétaro 165 at Tonalá, Roma Norte', lat:19.414635, lon:-99.161885, video:'luis', t:82,
+   recap:'A small ice cream shop a block from Expendio de Maíz. The owner lets you keep tasting until you decide.',
+   order:'Cajeta (goat’s-milk caramel), the video host’s favorite. Reviewers rave about the cardamom.', dist:'36 min walk or 6 min drive',
+   hours:['11:00-21:30','12:00-21:30','10:30-21:30','10:30-21:30','10:30-21:30','10:30-21:30','11:00-21:30'], unsure:true,
+   links:[['Instagram','https://www.instagram.com/heladobonitomx/']]},
+  {id:'ideal', cat:'bakery', name:'Pastelería Ideal', addr:'Av. 16 de Septiembre 18, Centro', lat:19.432758, lon:-99.139848, video:'luis', t:117,
+   recap:'A vast bakery that has been selling sweet and savory pastries since 1927. Fill a tray with whatever you like, pay, and staff pack it up for you.',
+   order:'Whatever looks good. Most pieces cost a few pesos.', dist:'22 min walk or 6 min drive',
+   hours:Array(7).fill('06:30-21:00'), unsure:true,
+   links:[['Website','https://www.pasteleriaideal.com/']]},
+  {id:'el-moro', cat:'bakery', name:'Churrería El Moro', addr:'Eje Central Lázaro Cárdenas 42, Centro', lat:19.43139, lon:-99.141135, video:'luis', t:175,
+   recap:'Churros fried fresh since 1935, crunchy outside and soft inside, with hot chocolate for dipping. The original shop never closes.',
+   order:'Churros with cinnamon sugar and a hot chocolate', dist:'20 min walk or 5 min drive',
+   hours:Array(7).fill('24h'),
+   note:'There is a closer branch at Génova 59 in Juárez, open 9 AM to 11 PM every day.',
+   links:[['Website','https://elmoro.mx/churrerias/']]},
+  {id:'el-paisa', cat:'night', name:'Tacos El Paisa', award:'Michelin Guide', gq:'Tacos El Paisa, Joaquín García Icazbalceta 36, San Rafael', addr:'Joaquín García Icazbalceta 36, San Rafael', lat:19.4407934, lon:-99.1610027, video:'luis', t:222,
+   recap:'A tin street stall that made the Michelin Guide for its suadero: beef cooked slowly in a big pan of fat until it is tender.',
+   order:'Suadero tacos. They are small, so plan on three or four.', dist:'19 min walk or 4 min drive', pay:'Cash only',
+   hours:['10:00-00:00','18:00-00:00','18:00-00:00','18:00-00:00','19:00-00:00','18:00-01:00','10:00-00:00'],
+   note:'Several taquerías are called El Paisa. This is the one on Icazbalceta in San Rafael. Expect to eat standing up.',
+   links:[['Michelin','https://guide.michelin.com/en/ciudad-de-mexico/cuauhtemoc_1995126/restaurant/taqueria-el-paisa-1212979']]},
+  {id:'la-chula', cat:'night', name:'Tacos La Chula', addr:'Liverpool 102, Juárez', lat:19.4252868, lon:-99.1616373, video:'luis', t:248,
+   recap:'A big, lively taquería built around a huge spit of al pastor. The video’s host liked the arrachera (grilled steak) even more.',
+   order:'Al pastor and arrachera tacos', dist:'19 min walk or 4 min drive',
+   hours:Array(7).fill('24h'), unsure:true,
+   note:'La Chula has several branches and the video does not say which one it visited. This is the original, and the closest to the hotel.',
+   links:[['Website','https://tacoslachula.com/']]},
+  {id:'mi-compa-chava', cat:'table', name:'Mi Compa Chava', addr:'Zacatecas 172, Roma Norte', lat:19.415214, lon:-99.162155, video:'luis', t:94,
+   recap:'A packed, loud seafood restaurant. The video’s host called its seafood tower (tuna, octopus, shrimp and avocado) one of his favorite dishes in the city.',
+   order:'Tuna tostada, shrimp tacos or the seafood tower', dist:'36 min walk or 7 min drive',
+   hours:['12:00-20:00',null,'12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00'], unsure:true,
+   note:'Expect a line. It closes at 8 PM and is closed on Mondays.'},
+  {id:'cafe-de-tacuba', cat:'table', name:'Café de Tacuba', addr:'Tacuba 28, Centro', lat:19.435718, lon:-99.137608, video:'luis', t:146,
+   recap:'A grand old dining room open since 1912, serving classic Mexican dishes like enchiladas, flautas and sopes.',
+   order:'Cuatro cositas, a plate with a little of four classics', dist:'26 min walk or 6 min drive',
+   hours:Array(7).fill('08:00-22:30'), unsure:true,
+   note:'No reservations. A short wait at busy times is normal.'},
 ];
 /*DATA-END*/
 
@@ -267,7 +306,8 @@ function openNow(p, now){
 
 const gmaps = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.gq || p.name+', '+p.addr)+', Ciudad de México')}`;
 const uber = p => `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lon}&dropoff[nickname]=${encodeURIComponent(p.name)}&dropoff[formatted_address]=${encodeURIComponent(p.addr+', Ciudad de México')}`;
-const watch = p => `https://www.youtube.com/watch?v=${VIDEOS[p.video].id}&t=${p.t}s`;
+const watch = (v, t) => `https://www.youtube.com/watch?v=${VIDEOS[v].id}&t=${t}s`;
+const vids = p => [...(p.video ? [[p.video, p.t]] : []), ...(p.also || [])];
 const clock = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 
 let filter = null, selected = null;
@@ -277,7 +317,7 @@ function card(p, now){
     `<a class="btn solid" target="_blank" rel="noopener" href="${gmaps(p)}">Google Maps ↗</a>`,
     `<a class="btn" target="_blank" rel="noopener" href="${uber(p)}">Uber ↗</a>`,
     ...(p.links||[]).map(([t,u]) => `<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${esc(t)} ↗</a>`),
-    ...(p.video ? [`<a class="btn" target="_blank" rel="noopener" href="${watch(p)}">Watch at ${clock(p.t)} ↗</a>`] : [])
+    ...vids(p).map(([v,t], i, all) => `<a class="btn" target="_blank" rel="noopener" href="${watch(v,t)}">Watch at ${clock(t)}${all.length > 1 ? ' · ' + esc(VIDEOS[v].short) : ''} ↗</a>`)
   ];
   const rows = [['Order', p.order], ['Hours', null], ['Where', p.addr], ['From hotel', p.dist], ['Pay', p.pay], ['Our plan', p.plan]].filter(r => r[0]==='Hours' || r[1]);
   return `<article class="card" id="${p.id}" style="--c:${p.color}">
@@ -317,7 +357,7 @@ function showOnMap(id){ select(id); $('mapbox').scrollIntoView({block:'start'});
 
 $('lede').textContent = `${LIST.length} places to eat in Mexico City.`;
 $('checked').textContent = `Details checked ${CHECKED}.`;
-$('sources').innerHTML = 'Most picks come from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).join(' and ') + '.';
+$('sources').innerHTML = 'Most picks come from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).reduce((a, x, i, all) => a + (i === 0 ? '' : i === all.length - 1 ? ' and ' : ', ') + x, '') + '.';
 $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; filter = b.dataset.cat || null; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } });
 $('sections').addEventListener('click', e => { const b = e.target.closest('[data-map]'); if (b) showOnMap(b.dataset.map); });
 
