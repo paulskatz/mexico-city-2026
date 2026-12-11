@@ -130,7 +130,7 @@ const CATS = [
   {id:'bakery', name:'Bakery & coffee', color:'#8a5a00', sub:'Start here.'},
   {id:'day', name:'Daytime tacos & street food', color:'#c2410c', sub:'Most are open by mid-morning, good for breakfast or lunch.'},
   {id:'night', name:'Late-night tacos', color:'#5b3fc4', sub:'Open well past midnight.'},
-  {id:'table', name:'Sit-down restaurants', color:'#0e6b74', sub:'All three have a Michelin star.'}
+  {id:'table', name:'Sit-down restaurants', color:'#0e6b74', sub:'Each one has a Michelin star.'}
 ];
 /* hours: Sunday first. unsure: hours come from listing sites, not the place itself. */
 const PLACES = [
@@ -171,6 +171,12 @@ const PLACES = [
    hours:[null,'13:00-23:00','13:00-23:00','13:00-23:00','13:00-23:00','13:00-23:00','13:00-23:00'],
    note:'Book ahead.',
    links:[['Reserve','https://www.maximobistrot.com.mx/reservaciones'],['Menu','https://www.maximobistrot.com.mx/menu']]},
+  {id:'la-once-mil', cat:'table', name:'La Once Mil', award:'Michelin star (Lomas branch)', gq:'La Once Mil - Roma Norte, Orizaba 83', addr:'Orizaba 83, Roma Norte', lat:19.4199507, lon:-99.160306,
+   recap:'An upscale taquería: wood- and charcoal-grilled premium meats on handmade tortillas, with lots of salsas. Tacos run about 120 to 335 pesos each.',
+   order:'Rib eye taco, trompo taco and the tuna tostada', dist:'27 min walk or 5 min drive',
+   hours:Array(7).fill('11:00-23:30'), unsure:true,
+   note:'No reservations, and waits can be long. The Michelin star went to the original branch at Monte Everest 780 in Lomas, about a 13-minute drive from the hotel. It opens at noon on weekdays.',
+   links:[['Lomas branch','https://www.google.com/maps/search/?api=1&query=La+Once+Mil+Lomas%2C+Monte+Everest+780%2C+Ciudad+de+M%C3%A9xico'],['Instagram','https://www.instagram.com/tacoslaoncemil/']]},
   {id:'el-profe', cat:'day', name:'Barbacoa El Profe', gq:'Barbacoa El Profe, Isabel La Católica 454', addr:'Isabel La Católica 454, inside Mercado Isabel La Católica, Algarín', lat:19.4071784, lon:-99.1395178, video:'tacos', t:10,
    recap:'A market counter for slow-cooked lamb. The twist is that the tacos are fried crisp instead of served soft.',
    order:'Tacos dorados de barbacoa, with a cup of consomé', dist:'9 min drive',
@@ -271,7 +277,7 @@ function card(p, now){
     `<a class="btn solid" target="_blank" rel="noopener" href="${gmaps(p)}">Google Maps ↗</a>`,
     `<a class="btn" target="_blank" rel="noopener" href="${uber(p)}">Uber ↗</a>`,
     ...(p.links||[]).map(([t,u]) => `<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${esc(t)} ↗</a>`),
-    `<a class="btn" target="_blank" rel="noopener" href="${watch(p)}">Watch at ${clock(p.t)} ↗</a>`
+    ...(p.video ? [`<a class="btn" target="_blank" rel="noopener" href="${watch(p)}">Watch at ${clock(p.t)} ↗</a>`] : [])
   ];
   const rows = [['Order', p.order], ['Hours', null], ['Where', p.addr], ['From hotel', p.dist], ['Pay', p.pay], ['Our plan', p.plan]].filter(r => r[0]==='Hours' || r[1]);
   return `<article class="card" id="${p.id}" style="--c:${p.color}">
@@ -311,7 +317,7 @@ function showOnMap(id){ select(id); $('mapbox').scrollIntoView({block:'start'});
 
 $('lede').textContent = `${LIST.length} places to eat in Mexico City.`;
 $('checked').textContent = `Details checked ${CHECKED}.`;
-$('sources').innerHTML = 'Picks from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).join(' and ') + '.';
+$('sources').innerHTML = 'Most picks come from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).join(' and ') + '.';
 $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; filter = b.dataset.cat || null; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } });
 $('sections').addEventListener('click', e => { const b = e.target.closest('[data-map]'); if (b) showOnMap(b.dataset.map); });
 
