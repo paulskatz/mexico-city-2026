@@ -54,6 +54,8 @@ h1{font-weight:700;font-size:clamp(44px,7vw,72px);line-height:1.04;letter-spacin
 .chip span{color:var(--ink2);font-weight:400}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed="true"] span{color:inherit;opacity:.7}
+.chips.food{margin-top:10px}
+.chips .lab{font-size:14px;color:var(--ink2);align-self:center;margin-right:2px}
 .chip.now i{background:#1d7f36}
 .nowline{font-size:15px;margin:12px 2px 0;padding:10px 14px;border-radius:12px;background:var(--bg2)}
 .empty{margin:28px 2px 0;color:var(--ink2)}
@@ -107,6 +109,7 @@ h2{font-size:30px;letter-spacing:-.025em;margin:44px 0 2px;line-height:1.15}
 <main class="wrap">
   <div class="mapbox" id="mapbox"><div id="map" role="region" aria-label="Map of the picks"></div></div>
   <div class="chips" id="chips" role="group" aria-label="Filter the picks"></div>
+  <div class="chips food" id="foods" role="group" aria-label="Filter by food"></div>
   <p class="nowline" id="nowline" hidden></p>
   <p class="legend">Tap a number on the map to jump to that place. <b>H</b> is the hotel, Le Méridien.</p>
 
@@ -133,7 +136,8 @@ const VIDEOS = {
   chilaquil: {id:'M4C45kbcRCI', short:'Chilaquiles short', title:'La Esquina del Chilaquil', by:'Gringo, Interrupted'},
   condesa: {id:'vB-phyOVqTE', short:'Condesa top 10', title:'10 Restaurants You Need to Try in Condesa', by:'Patrick Colangelo'},
   jermaine: {id:'F0NuAsExSSY', short:'Places I miss', title:'I Lived in Mexico City for 18+ Months. These Are the Places I Miss', by:'Jermaine Ee'},
-  weissman: {id:'990CmzkhEq4', short:'24-hour taco hunt', title:'I Tried The Best Taco In The World', by:'Joshua Weissman'}
+  weissman: {id:'990CmzkhEq4', short:'24-hour taco hunt', title:'I Tried The Best Taco In The World', by:'Joshua Weissman'},
+  christine: {url:'https://www.tiktok.com/@christine.silver/video/7407208703687953707', short:'TikTok', title:'10/10 tacos (TikTok)', by:'@christine.silver'}
 };
 const CATS = [
   {id:'bakery', name:'Bakeries & sweets', color:'#8a5a00', sub:'Pastries, coffee, ice cream and churros.'},
@@ -458,7 +462,42 @@ const PLACES = [
    order:'Lamb barbacoa tacos and a bowl of consomé', dist:'19 min walk or 3 min drive',
    hours:['08:30-16:00',null,null,null,null,null,'08:30-16:00'], unsure:true,
    note:'Saturday and Sunday only.'},
+  {id:'barbacoa-henry', cat:'day', name:'Barbacoa Henry', addr:'Roldán 68, Centro', lat:19.427024, lon:-99.1268426,
+   recap:'An old-style fonda for lamb barbacoa near La Merced, packed with locals. Rated 4.6 on Google from almost 900 reviews.',
+   order:'Lamb barbacoa tacos on handmade corn tortillas, and consomé', dist:'43 min walk or 8 min drive', pay:'Cash only',
+   hours:['07:00-14:00',null,null,'07:00-14:00',null,null,'07:00-14:00'], unsure:true,
+   note:'Open Wednesday, Saturday and Sunday mornings, so Dec 19, 20 or 23 on this trip. Expect a line.'},
+  {id:'casa-polo', cat:'day', name:'Casa Polo', addr:'Dr. Martínez del Río 48, Doctores', lat:19.4170094, lon:-99.1458872,
+   recap:'A busy family barbacoa restaurant that has been going for decades. Rated 4.5 on Google from more than 700 reviews.',
+   order:'Barbacoa and consomé. Regulars also like the quesadillas, including sesos (brains) and potato.', dist:'34 min walk or 6 min drive',
+   hours:['08:00-15:00',null,null,null,null,null,'08:00-15:00'], unsure:true,
+   note:'Saturday and Sunday only.'},
+  {id:'gonzalitos', cat:'day', name:'Gonzalitos', award:'Michelin Guide', addr:'Colima 71, Roma Norte', lat:19.4205486, lon:-99.1566934, video:'christine', t:0,
+   recap:'A small northern Mexico-style taquería with red tables on the sidewalk. The house specialty is beef barbacoa, on corn or flour tortillas.',
+   order:'Barbacoa, sirloin and a piratita, on flour tortillas, as the video says. Michelin suggests the barbacoa on a crisper golden tortilla.', dist:'22 min walk or 5 min drive',
+   hours:['10:00-19:00',null,'10:00-22:00','10:00-22:00','10:00-22:00','10:00-22:00','10:00-22:00'], unsure:true,
+   links:[['Michelin','https://guide.michelin.com/mx/es/ciudad-de-mexico/cuauhtemoc_1995126/restaurante/barbacoa-gonzalitos'],['Instagram','https://www.instagram.com/barbacoagonzalitos/']]},
 ];
+/* food filter: what each place is known for, from its card, video or listing */
+const FOODS = [
+  {id:'pastor', name:'Al pastor'}, {id:'barbacoa', name:'Barbacoa'}, {id:'birria', name:'Birria'},
+  {id:'pork', name:'Carnitas & pork'}, {id:'beef', name:'Beef & steak'}, {id:'guisado', name:'Stews & basket tacos'},
+  {id:'seafood', name:'Seafood'}, {id:'corn', name:'Corn tortillas'}, {id:'flour', name:'Flour tortillas'}
+];
+const FOOD = {
+  orinoco:'pastor corn', 'los-juanes':'pastor beef corn', expendio:'corn', 'la-once-mil':'pastor beef corn',
+  'el-profe':'barbacoa corn', 'gran-abanico':'pork corn', 'los-especiales':'guisado corn', 'guisado-victoria':'guisado corn',
+  chanito:'beef corn', 'el-rancho':'birria corn', miranda:'beef corn', carinito:'pork corn', 'los-cocuyos':'beef corn',
+  'el-vilsito':'pastor corn', 'el-paisa':'beef corn', 'la-chula':'pastor beef corn', 'mi-compa-chava':'seafood',
+  maximo:'seafood', atarantados:'pastor beef corn', caramelos:'beef barbacoa corn flour', maizajo:'beef corn',
+  pkna:'beef corn flour', 'buena-birria':'birria corn', voraz:'seafood', 'el-califa':'beef corn', 'hola-el-guero':'guisado corn',
+  'los-panchos':'pork corn', 'birria-colorado':'birria corn', castacan:'pork corn', 'molino-pujol':'corn',
+  'los-alexis':'beef pork corn flour', 'cafe-tacobar':'pork', 'los-sirenos':'seafood corn', 'el-huequito':'pastor corn',
+  'califa-de-leon':'beef corn', 'los-parados':'beef corn', selene:'pastor corn flour', 'el-hidalguense':'barbacoa corn',
+  'barbacoa-edison':'barbacoa corn', 'barbacoa-vianey':'barbacoa corn', 'la-preferida':'barbacoa corn',
+  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn'
+};
+PLACES.forEach(p => p.food = (FOOD[p.id] || '').split(' ').filter(Boolean));
 /*DATA-END*/
 
 const $ = id => document.getElementById(id);
@@ -509,18 +548,18 @@ const FULLDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','S
 
 const gmaps = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.gq || p.name+', '+p.addr)+', Ciudad de México')}`;
 const uber = p => `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lon}&dropoff[nickname]=${encodeURIComponent(p.name)}&dropoff[formatted_address]=${encodeURIComponent(p.addr+', Ciudad de México')}`;
-const watch = (v, t) => `https://www.youtube.com/watch?v=${VIDEOS[v].id}&t=${t}s`;
+const watch = (v, t) => VIDEOS[v].url || `https://www.youtube.com/watch?v=${VIDEOS[v].id}&t=${t}s`;
 const vids = p => [...(p.video ? [[p.video, p.t]] : []), ...(p.also || [])];
 const clock = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 
-let filter = null, openOnly = false, selected = null, NOW = cdmxNow();
+let filter = null, food = null, openOnly = false, selected = null, NOW = cdmxNow();
 
 function card(p, now){
   const links = [
     `<a class="btn solid" target="_blank" rel="noopener" href="${gmaps(p)}">Google Maps ↗</a>`,
     `<a class="btn" target="_blank" rel="noopener" href="${uber(p)}">Uber ↗</a>`,
     ...(p.links||[]).map(([t,u]) => `<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${esc(t)} ↗</a>`),
-    ...vids(p).map(([v,t], i, all) => `<a class="btn" target="_blank" rel="noopener" href="${watch(v,t)}">Watch at ${clock(t)}${all.length > 1 ? ' · ' + esc(VIDEOS[v].short) : ''} ↗</a>`)
+    ...vids(p).map(([v,t], i, all) => `<a class="btn" target="_blank" rel="noopener" href="${watch(v,t)}">${VIDEOS[v].url ? 'Watch the ' + esc(VIDEOS[v].short) : 'Watch at ' + clock(t)}${all.length > 1 ? ' · ' + esc(VIDEOS[v].short) : ''} ↗</a>`)
   ];
   const rows = [['Order', p.order], ['Hours', null], ['Where', p.addr], ['From hotel', p.dist], ['Pay', p.pay], ['Our plan', p.plan]].filter(r => r[0]==='Hours' || r[1]);
   return `<article class="card" id="${p.id}" style="--c:${p.color}">
@@ -540,13 +579,18 @@ function nowLine(){
   el.textContent = `Showing what's open right now in Mexico City, where it's ${fmt(`${Math.floor(NOW.min/60)}:${NOW.min%60}`)} on ${FULLDAYS[NOW.dow]}. Most hours come from listing sites, so double-check before a special trip.`;
 }
 function render(){
-  const now = NOW, pool = LIST.filter(p => !openOnly || isOpen(p));
-  $('chips').innerHTML = `<button class="chip now" data-open aria-pressed="${openOnly}"><i></i>Open now <span>${LIST.filter(isOpen).length}</span></button>` +
+  const now = NOW, eats = p => !food || p.food.includes(food), pool = LIST.filter(p => (!openOnly || isOpen(p)) && eats(p));
+  const catPool = LIST.filter(p => (!openOnly || isOpen(p)) && (!filter || p.cat === filter));
+  $('foods').innerHTML = '<span class="lab">Food</span>' + FOODS.map(f => { const n = catPool.filter(p => p.food.includes(f.id)).length;
+    return `<button class="chip" data-food="${f.id}" aria-pressed="${food===f.id}">${esc(f.name)} <span>${n}</span></button>`; }).join('');
+  $('chips').innerHTML = `<button class="chip now" data-open aria-pressed="${openOnly}"><i></i>Open now <span>${LIST.filter(p => isOpen(p) && eats(p)).length}</span></button>` +
     `<button class="chip" data-cat="" aria-pressed="${!filter}">All <span>${pool.length}</span></button>` +
     CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${filter===c.id}" style="--c:${c.color}"><i></i>${esc(c.name)} <span>${pool.filter(p=>p.cat===c.id).length}</span></button>`).join('');
   const html = CATS.filter(c => !filter || c.id === filter).map(c => { const list = pool.filter(p => p.cat === c.id); return list.length ?
     `<section id="cat-${c.id}"><h2>${esc(c.name)}</h2><p class="sub">${esc(c.sub)}</p><div class="list">${list.map(p=>card(p,now)).join('')}</div></section>` : ''; }).join('');
-  $('sections').innerHTML = html || `<p class="empty">Nothing ${filter ? 'in this group ' : 'on the list '}is open right now. Tap Open now again to see everything.</p>`;
+  const fname = food && FOODS.find(f => f.id === food).name.toLowerCase();
+  $('sections').innerHTML = html || `<p class="empty">${!openOnly ? `Nothing in this group has ${fname}. Tap All to see every group.` :
+    `Nothing ${filter ? 'in this group ' : 'on the list '}${food ? `with ${fname} ` : ''}is open right now. Tap Open now again to see everything.`}</p>`;
   nowLine();
   if (selected) { const el = $(selected); if (el) el.classList.add('sel'); }
 }
@@ -567,7 +611,7 @@ function select(id){
 /* pin → entry */
 function goTo(id, behavior='auto'){
   const p = LIST.find(x => x.id === id);
-  if ((filter && p.cat !== filter) || (openOnly && !isOpen(p))) { if (filter && p.cat !== filter) filter = null; if (openOnly && !isOpen(p)) openOnly = false; render(); if (mapApi) mapApi.paint(); }
+  if ((filter && p.cat !== filter) || (openOnly && !isOpen(p)) || (food && !p.food.includes(food))) { if (food && !p.food.includes(food)) food = null; if (filter && p.cat !== filter) filter = null; if (openOnly && !isOpen(p)) openOnly = false; render(); if (mapApi) mapApi.paint(); }
   select(id); history.replaceState(null, '', '#'+id);
   $(id).scrollIntoView({block:'start', behavior});
 }
@@ -576,13 +620,14 @@ function showOnMap(id){ select(id); $('mapbox').scrollIntoView({block:'start'});
 
 $('lede').textContent = `${LIST.length} places to eat in Mexico City.`;
 $('checked').textContent = `Details checked ${CHECKED}.`;
-$('sources').innerHTML = 'Most picks come from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).reduce((a, x, i, all) => a + (i === 0 ? '' : i === all.length - 1 ? ' and ' : ', ') + x, '') + '.';
-$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; if ('open' in b.dataset) openOnly = !openOnly; else filter = b.dataset.cat || null; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } });
+$('sources').innerHTML = 'Most picks come from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="${v.url || 'https://www.youtube.com/watch?v=' + v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).reduce((a, x, i, all) => a + (i === 0 ? '' : i === all.length - 1 ? ' and ' : ', ') + x, '') + '.';
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; if ('open' in b.dataset) openOnly = !openOnly; else filter = b.dataset.cat || null; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } })
+$('foods').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; food = food === b.dataset.food ? null : b.dataset.food; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } });
 $('sections').addEventListener('click', e => { const b = e.target.closest('[data-map]'); if (b) showOnMap(b.dataset.map); });
 
 /* ---- map: Google when there is a key, OpenStreetMap when there isn't or the key is refused ---- */
 let mapApi = null;
-const shown = p => (!filter || p.cat === filter) && (!openOnly || isOpen(p));
+const shown = p => (!filter || p.cat === filter) && (!openOnly || isOpen(p)) && (!food || p.food.includes(food));
 const fitList = () => { const v = LIST.filter(shown); return v.length ? v : LIST; };
 const load = (src, attrs) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; Object.assign(s, attrs||{}); s.onload = ok; s.onerror = no; document.head.append(s); });
 
