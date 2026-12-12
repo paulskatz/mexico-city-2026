@@ -54,6 +54,9 @@ h1{font-weight:700;font-size:clamp(44px,7vw,72px);line-height:1.04;letter-spacin
 .chip span{color:var(--ink2);font-weight:400}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed="true"] span{color:inherit;opacity:.7}
+.chip.now i{background:#1d7f36}
+.nowline{font-size:15px;margin:12px 2px 0;padding:10px 14px;border-radius:12px;background:var(--bg2)}
+.empty{margin:28px 2px 0;color:var(--ink2)}
 .legend{font-size:13px;color:var(--ink2);margin:10px 2px 0}
 
 section{scroll-margin-top:12px}
@@ -103,7 +106,8 @@ h2{font-size:30px;letter-spacing:-.025em;margin:44px 0 2px;line-height:1.15}
 
 <main class="wrap">
   <div class="mapbox" id="mapbox"><div id="map" role="region" aria-label="Map of the picks"></div></div>
-  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter the picks"></div>
+  <p class="nowline" id="nowline" hidden></p>
   <p class="legend">Tap a number on the map to jump to that place. <b>H</b> is the hotel, Le Méridien.</p>
 
   <div id="sections"></div>
@@ -156,7 +160,7 @@ const PLACES = [
   {id:'los-juanes', cat:'night', name:'Tacos Los Juanes', addr:'Puebla 326, Roma Norte', lat:19.420495, lon:-99.170955, video:'roma', t:46,
    recap:'A street stall that only sets up at night. Small, cheap tacos straight off the grill and the spit.',
    order:'Al pastor and suadero (slow-cooked beef)', dist:'37 min walk or 5 min drive', pay:'Cash only',
-   hoursText:'Every night from about 8:30 PM to at least 3 AM', unsure:true},
+   hoursText:'Every night from about 8:30 PM to at least 3 AM', openGuess:Array(7).fill('20:30-03:00'), unsure:true},
   {id:'expendio', cat:'table', name:'Expendio de Maíz', award:'Michelin star', addr:'Av. Yucatán 84, Roma Norte', lat:19.414211, lon:-99.162831, video:'roma', t:16, also:[['luis',54]],
    recap:'There is no menu. The cooks ask what you like and send out one corn dish after another.',
    order:'Whatever they send', dist:'38 min walk or 7 min drive', pay:'Cash or bank transfer, no cards',
@@ -415,11 +419,17 @@ function hoursHtml(p){
   if (out.length === 1) return p.hours[0] === '24h' ? 'Open 24 hours, every day' : `Every day ${esc(out[0].t)}`;
   return out.map(o => `${DAYNAMES[o.a]}${o.a!==o.b ? '–'+DAYNAMES[o.b] : ''} ${esc(o.t)}`).join('<br>');
 }
-function openNow(p, now){
-  if (!p.hours || p.unsure) return false;
-  const within = (h, m) => h && (h === '24h' || h.split(',').some(s => { let [a,b] = s.split('-').map(toMin); if (b <= a) b += 1440; return m >= a && m < b; }));
-  return within(p.hours[now.dow], now.min) || (p.hours[(now.dow+6)%7] !== '24h' && within(p.hours[(now.dow+6)%7], now.min+1440));
+/* Open now? Returns null when closed, '24h', or the closing time ('23:00'). Late shifts from yesterday count. */
+function openInfo(p, now){
+  const h = p.hours || p.openGuess; if (!h) return null;
+  const hit = (day, m) => { const d = h[day]; if (!d) return null; if (d === '24h') return '24h';
+    for (const s of d.split(',')) { const [a0,b0] = s.split('-'); let a = toMin(a0), b = toMin(b0); if (b <= a) b += 1440; if (m >= a && m < b) return b0; }
+    return null; };
+  const y = (now.dow+6)%7;
+  return hit(now.dow, now.min) || (h[y] === '24h' ? null : hit(y, now.min+1440));
 }
+const openBadge = o => o ? `<span class="badge open">${o === '24h' ? 'Open 24 hours' : 'Open until ' + fmt(o)}</span>` : '';
+const FULLDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 const gmaps = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.gq || p.name+', '+p.addr)+', Ciudad de México')}`;
 const uber = p => `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lon}&dropoff[nickname]=${encodeURIComponent(p.name)}&dropoff[formatted_address]=${encodeURIComponent(p.addr+', Ciudad de México')}`;
@@ -427,7 +437,7 @@ const watch = (v, t) => `https://www.youtube.com/watch?v=${VIDEOS[v].id}&t=${t}s
 const vids = p => [...(p.video ? [[p.video, p.t]] : []), ...(p.also || [])];
 const clock = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 
-let filter = null, selected = null;
+let filter = null, openOnly = false, selected = null, NOW = cdmxNow();
 
 function card(p, now){
   const links = [
@@ -439,7 +449,7 @@ function card(p, now){
   const rows = [['Order', p.order], ['Hours', null], ['Where', p.addr], ['From hotel', p.dist], ['Pay', p.pay], ['Our plan', p.plan]].filter(r => r[0]==='Hours' || r[1]);
   return `<article class="card" id="${p.id}" style="--c:${p.color}">
     <button class="num" data-map="${p.id}" aria-label="Show ${esc(p.name)} on the map">${p.n}</button>
-    <h3>${esc(p.name)}${p.award ? `<span class="badge star">${esc(p.award)}</span>` : ''}${openNow(p, now) ? '<span class="badge open">Open now</span>' : ''}</h3>
+    <h3>${esc(p.name)}${p.award ? `<span class="badge star">${esc(p.award)}</span>` : ''}${openBadge(openInfo(p, now))}</h3>
     <div class="body">
       <p class="recap">${esc(p.recap)}</p>
       <dl class="facts">${rows.map(([k,v]) => `<dt>${k}</dt><dd>${k==='Hours' ? hoursHtml(p) + (p.unsure ? '<br><span class="unsure">From listing sites, so double-check</span>' : '') : esc(v)}</dd>`).join('')}</dl>
@@ -448,14 +458,30 @@ function card(p, now){
     </div>
   </article>`;
 }
+const isOpen = p => !!openInfo(p, NOW);
+function nowLine(){
+  const el = $('nowline'); el.hidden = !openOnly; if (!openOnly) return;
+  el.textContent = `Showing what's open right now in Mexico City, where it's ${fmt(`${Math.floor(NOW.min/60)}:${NOW.min%60}`)} on ${FULLDAYS[NOW.dow]}. Most hours come from listing sites, so double-check before a special trip.`;
+}
 function render(){
-  const now = cdmxNow();
-  $('chips').innerHTML = `<button class="chip" data-cat="" aria-pressed="${!filter}">All <span>${LIST.length}</span></button>` +
-    CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${filter===c.id}" style="--c:${c.color}"><i></i>${esc(c.name)} <span>${LIST.filter(p=>p.cat===c.id).length}</span></button>`).join('');
-  $('sections').innerHTML = CATS.filter(c => !filter || c.id === filter).map(c =>
-    `<section id="cat-${c.id}"><h2>${esc(c.name)}</h2><p class="sub">${esc(c.sub)}</p><div class="list">${LIST.filter(p=>p.cat===c.id).map(p=>card(p,now)).join('')}</div></section>`).join('');
+  const now = NOW, pool = LIST.filter(p => !openOnly || isOpen(p));
+  $('chips').innerHTML = `<button class="chip now" data-open aria-pressed="${openOnly}"><i></i>Open now <span>${LIST.filter(isOpen).length}</span></button>` +
+    `<button class="chip" data-cat="" aria-pressed="${!filter}">All <span>${pool.length}</span></button>` +
+    CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${filter===c.id}" style="--c:${c.color}"><i></i>${esc(c.name)} <span>${pool.filter(p=>p.cat===c.id).length}</span></button>`).join('');
+  const html = CATS.filter(c => !filter || c.id === filter).map(c => { const list = pool.filter(p => p.cat === c.id); return list.length ?
+    `<section id="cat-${c.id}"><h2>${esc(c.name)}</h2><p class="sub">${esc(c.sub)}</p><div class="list">${list.map(p=>card(p,now)).join('')}</div></section>` : ''; }).join('');
+  $('sections').innerHTML = html || `<p class="empty">Nothing ${filter ? 'in this group ' : 'on the list '}is open right now. Tap Open now again to see everything.</p>`;
+  nowLine();
   if (selected) { const el = $(selected); if (el) el.classList.add('sel'); }
 }
+/* Keep the clock current: redraw when a place opens or closes. */
+function tick(){
+  const n = cdmxNow(); if (n.dow === NOW.dow && n.min === NOW.min) return;
+  const before = LIST.map(p => openInfo(p, NOW)).join('|'); NOW = n;
+  if (LIST.map(p => openInfo(p, NOW)).join('|') !== before) { render(); if (mapApi) mapApi.paint(); } else nowLine();
+}
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 function select(id){
   selected = id;
   document.querySelectorAll('.card.sel').forEach(e => e.classList.remove('sel'));
@@ -465,7 +491,7 @@ function select(id){
 /* pin → entry */
 function goTo(id, behavior='auto'){
   const p = LIST.find(x => x.id === id);
-  if (filter && p.cat !== filter) { filter = null; render(); }
+  if ((filter && p.cat !== filter) || (openOnly && !isOpen(p))) { if (filter && p.cat !== filter) filter = null; if (openOnly && !isOpen(p)) openOnly = false; render(); if (mapApi) mapApi.paint(); }
   select(id); history.replaceState(null, '', '#'+id);
   $(id).scrollIntoView({block:'start', behavior});
 }
@@ -475,12 +501,13 @@ function showOnMap(id){ select(id); $('mapbox').scrollIntoView({block:'start'});
 $('lede').textContent = `${LIST.length} places to eat in Mexico City.`;
 $('checked').textContent = `Details checked ${CHECKED}.`;
 $('sources').innerHTML = 'Most picks come from ' + Object.values(VIDEOS).map(v => `<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${esc(v.title)}</a> by ${esc(v.by)}`).reduce((a, x, i, all) => a + (i === 0 ? '' : i === all.length - 1 ? ' and ' : ', ') + x, '') + '.';
-$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; filter = b.dataset.cat || null; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } });
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; if ('open' in b.dataset) openOnly = !openOnly; else filter = b.dataset.cat || null; selected = null; render(); if (mapApi) { mapApi.paint(); mapApi.fit(); } });
 $('sections').addEventListener('click', e => { const b = e.target.closest('[data-map]'); if (b) showOnMap(b.dataset.map); });
 
 /* ---- map: Google when there is a key, OpenStreetMap when there isn't or the key is refused ---- */
 let mapApi = null;
-const shown = p => !filter || p.cat === filter;
+const shown = p => (!filter || p.cat === filter) && (!openOnly || isOpen(p));
+const fitList = () => { const v = LIST.filter(shown); return v.length ? v : LIST; };
 const load = (src, attrs) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; Object.assign(s, attrs||{}); s.onload = ok; s.onerror = no; document.head.append(s); });
 
 /* Push crowded pins apart at this zoom so each one can be tapped. Returns a display spot per place. */
@@ -521,7 +548,7 @@ function googleMap(){
   map.addListener('zoom_changed', place);
   const api = {
     paint(){ LIST.forEach((p,i) => { const s = p.id===selected; marks[i].setVisible(shown(p)); marks[i].setIcon(icon(p.color, s)); marks[i].setZIndex(s ? 999 : p.n); }); place(); },
-    fit(){ const b = new G.LatLngBounds(); b.extend(HOTEL); LIST.filter(shown).forEach(p => b.extend({lat:p.lat,lng:p.lon})); map.fitBounds(b, 40); },
+    fit(){ const b = new G.LatLngBounds(); b.extend(HOTEL); fitList().forEach(p => b.extend({lat:p.lat,lng:p.lon})); map.fitBounds(b, 40); },
     focus(p){ map.setZoom(16); map.panTo({lat:p.lat,lng:p.lon}); }
   };
   api.fit(); return api;
@@ -544,7 +571,7 @@ async function osmMap(){
   map.on('zoomend', place);
   const api = {
     paint(){ LIST.forEach((p,i) => { const s = p.id===selected; if (shown(p)) marks[i].addTo(map); else marks[i].remove(); marks[i].setIcon(icon(p.n,p.color,s?'sel':'')); marks[i].setZIndexOffset(s ? 999 : 0); }); place(); },
-    fit(){ map.fitBounds([[HOTEL.lat,HOTEL.lng], ...LIST.filter(shown).map(p => [p.lat,p.lon])], {padding:[34,34]}); },
+    fit(){ map.fitBounds([[HOTEL.lat,HOTEL.lng], ...fitList().map(p => [p.lat,p.lon])], {padding:[34,34]}); },
     focus(p){ map.setView([p.lat,p.lon], 16); }
   };
   api.fit(); return api;
