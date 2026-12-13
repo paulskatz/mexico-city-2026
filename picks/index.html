@@ -561,6 +561,44 @@ const PLACES = [
    hours:['18:00-00:00','18:00-01:00','18:00-01:00','18:00-01:00','18:00-01:00','18:00-02:00','18:00-02:00'], unsure:true,
    note:'Book well ahead; walk-in seats are hard to get.',
    links:[['Website','http://www.handshake.bar/']]},
+  {id:'el-progreso', cat:'day', name:'El Progreso', addr:'C. Maestro Antonio Caso 30a, Tabacalera', lat:19.4340245, lon:-99.1560956,
+   recap:'A busy neighborhood taquería around the corner from the hotel, rated 4.6 from over 7,000 Google reviews. A safe bet for classic tacos.',
+   dist:'3 min walk or 1 min drive',
+   hours:[null,'08:00-22:00','08:00-22:00','08:00-20:00','08:00-20:00','08:00-22:00','08:00-22:00'], unsure:true,
+   note:'Closed Sunday.'},
+  {id:'tacos-versalles', cat:'night', name:'Tacos Versalles', addr:'C. Versalles 16, Juárez', lat:19.4316561, lon:-99.1540439,
+   recap:'A small taco spot a block from the hotel, rated 4.7 on Google. Open until 2 AM Thursday to Saturday.',
+   dist:'3 min walk or 1 min drive',
+   hours:['13:00-23:00','13:00-23:00','13:00-23:00','13:00-23:00','13:00-02:00','13:00-02:00','13:00-02:00'], unsure:true,
+   links:[['Instagram','https://www.instagram.com/tacos_versalles/']]},
+  {id:'taco-neri', cat:'night', name:'Taco Neri', addr:'Av. Morelos 81, Juárez', lat:19.4330135, lon:-99.1525038,
+   recap:'A small late-night taco spot on Avenida Morelos, open 7 PM to 4 AM every night. Rated 4.7 on Google, from only about 50 reviews.',
+   dist:'3 min walk or 2 min drive',
+   hours:Array(7).fill('19:00-04:00'), unsure:true},
+  {id:'alto-taco', cat:'night', name:'Alto Taco Tabacalera', addr:'Av. de la República 145, Tabacalera', lat:19.4362141, lon:-99.1522101,
+   recap:'Tacos, beer by the liter and micheladas in a casual late-night spot. Rated 4.3 on Google.',
+   dist:'6 min walk or 2 min drive',
+   hours:['13:00-23:00','13:00-23:00','13:00-23:00','13:00-23:00','13:00-00:00','13:00-00:00','13:00-00:00'], unsure:true},
+  {id:'orinoco-tabacalera', cat:'night', name:'Taquería Orinoco (Tabacalera)', addr:'Av. de la República 119, Tabacalera', lat:19.4359038, lon:-99.1508018,
+   recap:'A Tabacalera branch of Taquería Orinoco, the Monterrey-style taquería also on this page in Roma. Same menu, rated 4.7 on Google, and a 7-minute walk instead of 29.',
+   order:'Trompo (al pastor), bistec and chicharrón', dist:'7 min walk or 2 min drive',
+   hours:['13:00-03:30','13:00-03:30','13:00-03:30','13:00-03:30','13:00-03:30','13:00-05:30','13:00-05:30'], unsure:true,
+   links:[['Website','https://www.taqueriaorinoco.com']]},
+  {id:'best-tacos', cat:'day', name:'Best Tacos in México City', addr:'Av. Morelos 24, Centro', lat:19.432479, lon:-99.148917,
+   recap:'A cheap breakfast and lunch taco spot in Centro, rated 4.9 from about 500 Google reviews, most of them from visitors. "Best Tacos in México City" is the name on its Google listing, not a ranking.',
+   dist:'9 min walk or 3 min drive',
+   hours:[null,'08:00-16:00','08:00-16:00','08:00-16:00','08:00-17:00','08:00-16:00',null], unsure:true,
+   note:'Weekdays only. Google lists Tuesday as open 24 hours, which is probably a mistake.'},
+  {id:'flor-de-turin', cat:'night', name:'Tacos La Flor de Turín', addr:'Abraham González 127, Juárez', lat:19.4258057, lon:-99.1554275,
+   recap:'A well-liked neighborhood taquería in Juárez, rated 4.6 on Google. Evenings only.',
+   dist:'14 min walk or 3 min drive',
+   hours:[null,null,'18:00-01:00','18:00-01:00','18:00-01:00','18:00-01:00','18:00-01:00'], unsure:true,
+   note:'Closed Sunday and Monday.'},
+  {id:'atarantados-reforma', cat:'night', name:'Tacos Atarantados (Reforma)', addr:'Florencia 6, Juárez', lat:19.4258497, lon:-99.1672357,
+   recap:'The Reforma branch of Tacos Atarantados, the trompo chain also on this page in Condesa. Rated 4.8 from over 7,000 Google reviews.',
+   order:'The trompo sampler: one taco from each of the four spits', dist:'24 min walk or 4 min drive',
+   hours:['08:00-00:00','08:00-01:00','08:00-01:00','08:00-01:00','08:00-02:00','08:00-05:00','08:00-05:00'], unsure:true,
+   links:[['Website','https://tacosatarantados.mx/']]},
 ];
 /* food filter: what each place is known for, from its card, video or listing */
 const FOODS = [
@@ -579,7 +617,7 @@ const FOOD = {
   'los-alexis':'beef pork corn flour', 'cafe-tacobar':'pork', 'los-sirenos':'seafood corn', 'el-huequito':'pastor corn',
   'califa-de-leon':'beef corn', 'los-parados':'beef corn', selene:'pastor corn flour', 'el-hidalguense':'barbacoa corn',
   'barbacoa-edison':'barbacoa corn', 'barbacoa-vianey':'barbacoa corn', 'la-preferida':'barbacoa corn',
-  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
+  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
 };
 PLACES.forEach(p => p.food = (FOOD[p.id] || '').split(' ').filter(Boolean));
 /*DATA-END*/
