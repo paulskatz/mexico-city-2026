@@ -704,25 +704,56 @@ const PLACES = [
    recap:'A small breakfast counter inside Mercado de Coyoacán, known for chilaquiles rellenos (stuffed chilaquiles), filled with cochinita or suadero and finished with morita or squash blossom salsa.',
    order:'Stuffed chilaquiles with cochinita and morita salsa, or the chilaquiles torta', dist:'18 min drive',
    hours:['08:00-16:30','07:30-16:00','07:30-16:00','07:30-16:00','07:30-16:00','07:30-16:00','07:30-16:00'], unsure:true},
+  {id:'versalles-19', cat:'table', name:'Versalles 19', addr:'C. Versalles 19, Juárez', lat:19.4315506, lon:-99.1544317,
+   recap:'A seafood restaurant and bar a few minutes from the hotel, with mariscos, grilled meats and good drinks. Reviews mention its seafood tower, plus scallops, tuna tostadas and charcoal-grilled octopus.',
+   order:'The seafood tower, or scallops and the taco gobernador; flan for dessert', dist:'4 min walk',
+   hours:Array(7).fill('11:00-23:00'), unsure:true,
+   links:[['Website','https://versalles-19.web.app/']]},
+  {id:'aguachilazo', cat:'table', name:'Aguachilazo', addr:'C. Gral. Prim 95, Juárez', lat:19.4309966, lon:-99.1562714,
+   recap:'A small aguachile spot near the hotel. Reviewers order its aguachile tower, along with ceviche, octopus and tuna tostadas.',
+   order:'The aguachile tower', dist:'7 min walk',
+   hours:['11:00-19:00','12:00-21:00','12:00-21:00','12:00-21:00','12:00-22:00','12:00-22:00','12:00-22:00'], unsure:true},
+  {id:'el-saladito', cat:'table', name:'El Saladito Marisquería', addr:'Mercado de San Juan, Ernesto Pugibet 21, stall 292-Y, Centro', lat:19.429878, lon:-99.1450095,
+   recap:'A seafood counter inside Mercado de San Juan, the market chefs shop at. Known for aguachile, oysters and mezcal, and reviewers mention its seafood tower.',
+   order:'The seafood tower or aguachile, with a mezcal', dist:'17 min walk or 3 min drive',
+   hours:['11:30-18:30','11:00-17:30','11:00-17:30','11:00-17:30','11:00-17:30','11:00-17:30','11:30-18:30'], unsure:true,
+   note:'Market hours: closes late afternoon.'},
+  {id:'camaron-buchon', cat:'table', name:'El Camarón Buchón', addr:'Río Pánuco 52, Cuauhtémoc', lat:19.431535, lon:-99.1653027,
+   recap:'A lively Sinaloa-style marisquería with live music some nights. Reviews rave about the aguachile, served as a tower, and the tuna tostada with mango.',
+   order:'The aguachile tower and the tuna tostada with mango', dist:'18 min walk or 3 min drive',
+   hours:['10:30-21:00','10:30-21:00','10:30-21:00','10:30-21:00','10:30-21:00','10:30-23:00','10:30-23:00'], unsure:true,
+   note:'There are other branches. This is the one on Río Pánuco.',
+   links:[['Website','https://camaronbuchon.mx/']]},
+  {id:'mariola', cat:'table', name:'Mariscos Mariola', addr:'C. Río Lerma 130, Cuauhtémoc', lat:19.4289801, lon:-99.1675734,
+   recap:'A busy marisquería playing Luis Miguel, with aguachile as the big draw. Reviewers often order the seafood tower, plus shrimp and bacon tacos and marlin tacos al pastor.',
+   order:'The seafood tower or aguachile, then shrimp and bacon tacos', dist:'23 min walk or 3 min drive',
+   hours:['11:00-20:00','11:00-20:00','11:00-20:00','11:00-20:00','11:00-21:00','11:00-21:00','11:00-21:00'], unsure:true,
+   links:[['Menu','https://uqr.to/menumariola']]},
+  {id:'mar-de-fuego', cat:'table', name:'Mar de Fuego Marisquería', addr:'Calle Amado Nervo 73, Santa María la Ribera', lat:19.443816, lon:-99.1595541,
+   recap:'A cevichería in Santa María la Ribera. Reviewers mention the seafood tower, ceviches, aguachiles, octopus tacos al pastor and fish empanadas.',
+   order:'The seafood tower, or a ceviche and octopus tacos al pastor', dist:'23 min walk or 4 min drive',
+   hours:['11:00-20:00',null,'12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','11:00-20:00'], unsure:true,
+   note:'Closed Monday.',
+   links:[['Instagram','https://www.instagram.com/mardefuegocevicheria/']]},
 ];
 /* food filter: what each place is known for, from its card, video or listing */
 const FOODS = [
   {id:'pastor', name:'Al pastor'}, {id:'barbacoa', name:'Barbacoa'}, {id:'birria', name:'Birria'},
   {id:'pork', name:'Carnitas & pork'}, {id:'beef', name:'Beef & steak'}, {id:'guisado', name:'Stews & basket tacos'},
-  {id:'seafood', name:'Seafood'}, {id:'corn', name:'Corn tortillas'}, {id:'flour', name:'Flour tortillas'}
+  {id:'seafood', name:'Seafood'}, {id:'tower', name:'Seafood towers'}, {id:'corn', name:'Corn tortillas'}, {id:'flour', name:'Flour tortillas'}
 ];
 const FOOD = {
   orinoco:'pastor corn', 'los-juanes':'pastor beef corn', expendio:'corn', 'la-once-mil':'pastor beef corn',
   'el-profe':'barbacoa corn', 'gran-abanico':'pork corn', 'los-especiales':'guisado corn', 'guisado-victoria':'guisado corn',
   chanito:'beef corn', 'el-rancho':'birria corn', miranda:'beef corn', carinito:'pork corn', 'los-cocuyos':'beef corn',
-  'el-vilsito':'pastor corn', 'el-paisa':'beef corn', 'la-chula':'pastor beef corn', 'mi-compa-chava':'seafood',
+  'el-vilsito':'pastor corn', 'el-paisa':'beef corn', 'la-chula':'pastor beef corn', 'mi-compa-chava':'seafood tower',
   maximo:'seafood', atarantados:'pastor beef corn', caramelos:'beef barbacoa corn flour', maizajo:'beef corn',
   pkna:'beef corn flour', 'buena-birria':'birria corn', voraz:'seafood', 'el-califa':'beef corn', 'hola-el-guero':'guisado corn',
   'los-panchos':'pork corn', 'birria-colorado':'birria corn', castacan:'pork corn', 'molino-pujol':'corn',
   'los-alexis':'beef pork corn flour', 'cafe-tacobar':'pork', 'los-sirenos':'seafood corn', 'el-huequito':'pastor corn',
   'califa-de-leon':'beef corn', 'los-parados':'beef corn', selene:'pastor corn flour', 'el-hidalguense':'barbacoa corn',
   'barbacoa-edison':'barbacoa corn', 'barbacoa-vianey':'barbacoa corn', 'la-preferida':'barbacoa corn',
-  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
+  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
 };
 PLACES.forEach(p => p.food = (FOOD[p.id] || '').split(' ').filter(Boolean));
 /*DATA-END*/
