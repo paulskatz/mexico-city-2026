@@ -735,6 +735,12 @@ const PLACES = [
    hours:['11:00-20:00',null,'12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','11:00-20:00'], unsure:true,
    note:'Closed Monday.',
    links:[['Instagram','https://www.instagram.com/mardefuegocevicheria/']]},
+  {id:'carreta-de-juana', cat:'table', name:'La Carreta de Juana', addr:'C. Río Lerma 302, Cuauhtémoc', lat:19.4256957, lon:-99.174439,
+   recap:'A casual Sinaloa-style marisquería, rated 4.8 from nearly 3,000 Google reviews. Reviewers single out the aguachile, ceviche and tostadas, plus tacos gobernador and the Taco Roca.',
+   order:'Aguachile and a tuna tostada, then tacos gobernador', dist:'35 min walk or 5 min drive',
+   hours:['12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00'],
+   note:'There is a second branch on Av. Coyoacán in Del Valle. This is the one on Río Lerma.',
+   links:[['Instagram','https://www.instagram.com/lacarretadejuana/']]},
 ];
 /* food filter: what each place is known for, from its card, video or listing */
 const FOODS = [
@@ -753,7 +759,7 @@ const FOOD = {
   'los-alexis':'beef pork corn flour', 'cafe-tacobar':'pork', 'los-sirenos':'seafood corn', 'el-huequito':'pastor corn',
   'califa-de-leon':'beef corn', 'los-parados':'beef corn', selene:'pastor corn flour', 'el-hidalguense':'barbacoa corn',
   'barbacoa-edison':'barbacoa corn', 'barbacoa-vianey':'barbacoa corn', 'la-preferida':'barbacoa corn',
-  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
+  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'carreta-de-juana':'seafood', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
 };
 PLACES.forEach(p => p.food = (FOOD[p.id] || '').split(' ').filter(Boolean));
 const SOCIAL = {
