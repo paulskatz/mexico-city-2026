@@ -160,6 +160,7 @@ const VIDEOS = {
   robegrill: {id:'VU9VwrBv6EI', short:'taco guide', title:'Los Mejores TACOS de CDMX', by:'Robegrill'},
   raquel: {id:'_g_htaN3hpo', short:'day-three Short', title:'Should I go back for the seafood tower?', by:'Raquel Ravivo'},
   leslie: {id:'Y-F6wRGZn_o', short:'72-hour Short', title:'Everything I ate in 72 hours in Mexico City', by:'Leslie Diaz'},
+  chanel: {id:'mqQ_W6Dqxq4', short:'best-taco hunt', title:'This Video Ends When I Find the BEST TACO IN MEXICO CITY!', by:'Chanel Mae'},
   julian: {id:'XGGx9bb2fjs', short:'Short', title:'The best meal I had in Mexico City (Short)', by:'Julian Mu'},
   christine: {url:'https://www.tiktok.com/@christine.silver/video/7407208703687953707', short:'TikTok', title:'10/10 tacos (TikTok)', by:'@christine.silver'}
 };
@@ -245,7 +246,7 @@ const PLACES = [
    order:'Campechano (steak and sausage mixed)', dist:'13 min walk or 3 min drive',
    hours:[null,...Array(6).fill('10:00-18:00')], unsure:true,
    note:'The newest review found is from February 2026, and one listing says it closes around 4 PM. Check before you go.'},
-  {id:'carinito', cat:'day', name:'Cariñito Tacos', addr:'Guanajuato 53, Roma Norte', lat:19.4174736, lon:-99.1567447, video:'tacos', t:376,
+  {id:'carinito', cat:'day', name:'Cariñito Tacos', addr:'Guanajuato 53, Roma Norte', lat:19.4174736, lon:-99.1567447, video:'tacos', t:376, also:[['chanel',469]],
    recap:'The modern one: pork belly tacos with Southeast Asian flavors. Pricier than a street stall, at about 70 pesos each.',
    order:'The Issan, the Thai-style pork belly taco, or Saveur’s pick: the Cantonese pork belly on a flour tortilla', dist:'28 min walk or 5 min drive', pay:'Cards accepted',
    hours:Array(7).fill('12:00-22:00'),
@@ -349,7 +350,7 @@ const PLACES = [
    hours:['10:00-14:00',null,'09:00-16:00','09:00-16:00','09:00-16:00','09:00-16:00','09:00-16:00'], unsure:true,
    note:'Lunch hours only, and closed on Mondays.',
    links:[['Website','https://pkna.mx/']]},
-  {id:'buena-birria', cat:'day', name:'La Buena Birria MX', addr:'Campeche 218, Hipódromo Condesa', lat:19.4089621, lon:-99.1679715, video:'condesa', t:492,
+  {id:'buena-birria', cat:'day', name:'La Buena Birria MX', addr:'Campeche 218, Hipódromo Condesa', lat:19.4089621, lon:-99.1679715, video:'condesa', t:492, also:[['chanel',78]],
    recap:'A spot dedicated to birria, a slow-stewed spiced beef, with crisp tortillas, plenty of melted cheese and a rich consommé for dipping.',
    order:'Eight mini quesabirrias with two consommés: a filling lunch for two', dist:'48 min walk or 8 min drive',
    hours:['09:30-18:00','09:30-18:00','09:00-18:00','09:30-18:00','09:30-18:00','09:30-18:00','09:30-18:00'], unsure:true,
@@ -741,6 +742,23 @@ const PLACES = [
    hours:['12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00'],
    note:'There is a second branch on Av. Coyoacán in Del Valle. This is the one on Río Lerma.',
    links:[['Instagram','https://www.instagram.com/lacarretadejuana/']]},
+  {id:'chetito', cat:'table', name:'Chetito', addr:'Guanajuato 239, Roma Norte', lat:19.4159019, lon:-99.1648885, video:'chanel', t:769,
+   recap:'A sit-down taquería with an Argentine twist (the name puns on “che”). The video’s winner: the host calls a wagyu taco the best she has ever had, and notes there was no line. Reviewers mention gourmet tacos, arrachera and morita salsa.',
+   order:'The wagyu taco, then arrachera tacos', dist:'35 min walk or 7 min drive',
+   hours:['13:00-20:00',null,null,'13:00-23:00','13:00-23:00','13:00-23:30','13:00-23:30'],
+   note:'Closed Monday and Tuesday.',
+   links:[['Instagram','https://www.instagram.com/chetitomx/']]},
+  {id:'la-blondie', cat:'day', name:'La Blondie Tacos y Ceviches Sinaloenses', addr:'Chihuahua 35, Roma Norte', lat:19.4183001, lon:-99.1559746, video:'chanel', t:718,
+   recap:'A small Sinaloa-style spot for tacos and ceviches, rated 4.9 on Google. In the video the sirloin taco scores a 9, called about as good as a steak taco gets; the shrimp taco gets a 7.',
+   order:'The sirloin taco, plus a ceviche', dist:'26 min walk or 6 min drive',
+   hours:['11:00-21:00','12:00-22:00','12:00-22:00','12:00-22:00','12:00-22:00','12:00-22:00','12:00-22:00'],
+   links:[['Instagram','https://www.instagram.com/la_blondie.mx/']]},
+  {id:'taco-naco', cat:'night', name:'Taco Naco', addr:'Av. Insurgentes Centro 61, San Rafael', lat:19.4369577, lon:-99.1571391, video:'chanel', t:20,
+   recap:'A 24-hour taquería chain. It opens the video’s taco tour: the al pastor, about 30 pesos each, nearly gets a 10 for freshness. Reviewers here mention al pastor, suadero and tortilla soup.',
+   order:'Tacos al pastor and suadero', dist:'9 min walk or 3 min drive',
+   hours:['24h','24h','24h','24h','24h','24h','24h'],
+   note:'There are several branches. This is the one closest to the hotel; the video may have filmed another.',
+   links:[['Instagram','https://www.instagram.com/taconacomx/']]},
 ];
 /* food filter: what each place is known for, from its card, video or listing */
 const FOODS = [
@@ -759,7 +777,7 @@ const FOOD = {
   'los-alexis':'beef pork corn flour', 'cafe-tacobar':'pork', 'los-sirenos':'seafood corn', 'el-huequito':'pastor corn',
   'califa-de-leon':'beef corn', 'los-parados':'beef corn', selene:'pastor corn flour', 'el-hidalguense':'barbacoa corn',
   'barbacoa-edison':'barbacoa corn', 'barbacoa-vianey':'barbacoa corn', 'la-preferida':'barbacoa corn',
-  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'carreta-de-juana':'seafood', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
+  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'carreta-de-juana':'seafood', chetito:'beef corn', 'la-blondie':'beef seafood corn', 'taco-naco':'pastor beef corn', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
 };
 PLACES.forEach(p => p.food = (FOOD[p.id] || '').split(' ').filter(Boolean));
 const SOCIAL = {
