@@ -444,8 +444,9 @@ const DAYS = [
      facts:{
        'Meeting point':'Terminal 1, Exit door 8, just after the customs clearance area',
        'Look for':['The PUERTA 8 sign, between gate E2 and gate E3, in front of the escalator','The hotel driver holding a sign with your name'],
+       'How to get there':['After customs, go out through the glass sliding doors into Hall E2 or Hall E3','Walk toward the middle of the hall, away from the escalators','Puerta 8 is between a 7-Eleven and BBVA Bancomer on one side and Scotiabank on the other'],
        'Booked through':'The hotel concierge'
-     }},
+     }, img:{src:'mex-t1-puerta8.jpg', w:1200, h:770, alt:'Map of Terminal 1 international arrivals: from Hall E2 or Hall E3, walk to Puerta 8, the meeting point, between BBVA Bancomer and Scotiabank'}},
    {s:'16:30', title:'Check in at Le Méridien and drop off bags', place:HOTEL},
    {s:'17:25', title:'Meet in lobby', minor:true},
    {s:'17:30', title:'Depart hotel for the Lucha Libre meeting point', minor:true},
@@ -625,7 +626,8 @@ function itemHTML(it, idx){
   let facts = '';
   if (it.facts){
     facts = `<details class="more"><summary>Details</summary><div class="facts">` +
-      Object.entries(it.facts).map(([k,v])=>`<div><h4>${esc(k)}</h4>${Array.isArray(v)?'<ul>'+v.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(v)}</div>`).join('') + `</div></details>`;
+      Object.entries(it.facts).map(([k,v])=>`<div><h4>${esc(k)}</h4>${Array.isArray(v)?'<ul>'+v.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(v)}</div>`).join('') + `</div>` +
+      (it.img ? `<img src="${esc(it.img.src)}" width="${it.img.w}" height="${it.img.h}" alt="${esc(it.img.alt)}" loading="lazy" style="display:block;width:100%;height:auto;margin-top:14px;border-radius:12px;border:1px solid var(--line)">` : '') + `</details>`;
   }
   const vid = it.video2 && VIDEOS[it.video2] ? `<div class="yt-row">${ytBlock(it.video2)}</div>` : '';
   return `<li class="item" data-i="${idx}">
