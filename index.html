@@ -69,6 +69,13 @@ button{font:inherit;color:inherit}
 .status .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(48,209,88,.2)}
 .glance{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px 28px;margin-top:18px;color:var(--ink2);font-size:14px}
 .glance b{color:var(--ink);font-weight:600}
+.wxstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.wxstrip a{display:block;text-align:center;padding:8px 2px;border-radius:12px;background:var(--bg2);color:var(--ink);text-decoration:none!important;font-size:12px;line-height:1.35}
+.wxstrip a span{display:block;color:var(--ink2);font-weight:600}
+.wxstrip a i{display:block;font-style:normal;font-size:20px;line-height:1.3}
+.wxstrip a b{display:block;font-weight:600;font-size:13px}
+.wxstrip a em{display:block;font-style:normal;color:var(--ink2);font-size:11px}
+@media (max-width:420px){.wxstrip{grid-template-columns:repeat(3,1fr)}}
 
 /* ---------- currency box ---------- */
 .fx{margin:26px auto 0;max-width:760px;background:var(--bg2);border-radius:28px;padding:26px 26px 22px;text-align:left}
@@ -296,6 +303,7 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
         <span>Los Angeles <b id="clockLA">--:--</b></span>
         <span>Right now <b id="wxNow">—</b></span>
       </div>
+      <div class="wxstrip" id="wxStrip" aria-label="Trip forecast"></div>
     </div>
     <figure class="hero-photo">
       <img src="hero.jpg" width="900" height="900" alt="Illustrated portrait in an embroidered sombrero, framed by Talavera tiles, a lucha libre mask, churros, tacos, a folklórico dancer, Bellas Artes, the Torre Latinoamericana and the Casa Azul">
@@ -899,6 +907,13 @@ async function loadWeather(){
 }
 function paintWeather(){
   if (!WX || !WX.daily) return;
+  const strip = document.getElementById('wxStrip');
+  if (strip) strip.innerHTML = DAYS.map(d=>{
+    const i = WX.daily.time.indexOf(d.date); if (i<0) return '';
+    const [ic,label]=WMO(WX.daily.weather_code[i]);
+    const rain = WX.daily.precipitation_probability_max ? WX.daily.precipitation_probability_max[i] : 0;
+    return `<a href="#d-${d.date}" title="${label}"><span>${d.weekday.slice(0,3)} ${+d.date.slice(8)}</span><i>${ic}</i><b>${Math.round(WX.daily.temperature_2m_max[i])}° / ${Math.round(WX.daily.temperature_2m_min[i])}°</b><em>${rain>=20?rain+'% rain':label}</em></a>`;
+  }).join('');
   document.querySelectorAll('[data-wx]').forEach(el=>{
     const i = WX.daily.time.indexOf(el.dataset.wx);
     if (i<0){ el.innerHTML = '<span style="font-size:13px">Forecast appears ~2 weeks out</span>'; return; }
