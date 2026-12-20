@@ -823,6 +823,13 @@ const PLACES = [
    hoursText:'Saturdays, Sundays and Mondays only, per the owner. Times not published.', unsure:true,
    note:'Walk-in only and not on Google Maps. Weekend waits can be long; Monday is a quieter listening night. Next door to Hank’s Pizza.',
    links:[['Instagram','https://www.instagram.com/choza_cdmx/']]},
+  {id:'contramar', cat:'table', name:'Contramar', addr:'Durango 200, Roma Norte', lat:19.4195793, lon:-99.1671526,
+   recap:'The city’s most famous seafood lunch spot, and the home of its best-known tuna tostada. A big, buzzy room open since 1998, rated 4.5 from over 7,000 Google reviews.',
+   order:'The tuna tostada (with chipotle mayo, avocado and crispy leeks), then the pescado a la talla: a whole grilled fish, half red chile, half green herb',
+   dist:'35 min walk or 5 min drive',
+   hours:['11:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','12:00-20:00','11:00-20:00'],
+   note:'Lunch-focused and busy, so book ahead if you can. Closes at 8 PM. Dec 24 and 25 hours may differ.',
+   links:[['Website','http://www.contramar.com.mx/']]},
 ];
 /* food filter: what each place is known for, from its card, video or listing */
 const FOODS = [
@@ -841,7 +848,7 @@ const FOOD = {
   'los-alexis':'beef pork corn flour', 'cafe-tacobar':'pork', 'los-sirenos':'seafood corn', 'el-huequito':'pastor corn',
   'califa-de-leon':'beef corn', 'los-parados':'beef corn', selene:'pastor corn flour', 'el-hidalguense':'barbacoa corn',
   'barbacoa-edison':'barbacoa corn', 'barbacoa-vianey':'barbacoa corn', 'la-preferida':'barbacoa corn',
-  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'carreta-de-juana':'seafood', chetito:'beef corn', 'la-blondie':'beef seafood corn', 'taco-naco':'pastor beef corn', abrasamar:'seafood', yeshua:'beef corn', 'birria-jarocho':'birria corn', 'tacos-joven':'guisado corn', 'el-pescadito':'seafood corn', 'los-abuelos':'pork corn', 'el-chino':'beef corn', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn'
+  'barbacoa-henry':'barbacoa corn', 'casa-polo':'barbacoa corn', gonzalitos:'barbacoa beef corn flour', jennis:'corn', 'orinoco-tabacalera':'pastor beef pork corn', 'atarantados-reforma':'pastor beef corn', 'taller-ostiones':'seafood', 'versalles-19':'seafood tower', aguachilazo:'seafood tower', 'el-saladito':'seafood tower', 'camaron-buchon':'seafood tower', mariola:'seafood tower', 'carreta-de-juana':'seafood', chetito:'beef corn', 'la-blondie':'beef seafood corn', 'taco-naco':'pastor beef corn', abrasamar:'seafood', yeshua:'beef corn', 'birria-jarocho':'birria corn', 'tacos-joven':'guisado corn', 'el-pescadito':'seafood corn', 'los-abuelos':'pork corn', 'el-chino':'beef corn', 'mar-de-fuego':'seafood tower', 'nuevo-tehuacan':'guisado', siembra:'corn seafood', 'amor-y-tacos':'pork corn', 'la-tonina':'beef flour', 'ricos-tacos-toluca':'pork corn', 'los-milanesos':'beef corn', 'el-jarocho':'guisado pastor beef corn', 'la-onda':'pastor corn flour', 'tacos-de-armando':'beef corn flour', 'tacos-charly':'beef pastor corn', 'los-peris':'beef corn', 'tacos-tony':'beef corn', remolkito:'beef corn flour', 'tacos-del-valle':'pork beef corn flour', 'tacos-paris':'beef flour', 'el-turix':'pork corn', contramar:'seafood'
 };
 PLACES.forEach(p => p.food = (FOOD[p.id] || '').split(' ').filter(Boolean));
 const SOCIAL = {
