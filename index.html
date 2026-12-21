@@ -297,6 +297,7 @@ footer{padding:40px 0 60px;color:var(--ink3);font-size:12px;text-align:center;bo
       <p class="eyebrow">Katz Family Trip</p>
       <h1>Mexico City.</h1>
       <div class="status" id="status"><span class="dot"></span><span id="statusText">Loading…</span></div>
+      <p style="margin:14px 0 0"><a class="btn" href="tacos/" target="_blank" rel="noopener">🌮 Taco Field Guide ↗</a></p>
       <ol class="hero-days" id="heroDays" aria-label="Trip days"></ol>
       <div class="glance">
         <span>Mexico City <b id="clockMX">--:--</b></span>
@@ -505,7 +506,7 @@ const DAYS = [
    {s:'06:00', e:'08:30', title:'Breakfast at the hotel', minor:true},
    {s:'08:55', title:'Meet in lobby', minor:true},
    {s:'09:00', title:'Depart hotel', minor:true},
-   {s:'10:00', e:'14:00', title:'Taste Through Mexico City’s Three Iconic Markets', host:'Hosted by Trippers Mx · Airbnb Experience · 4 hours', note:'Walk La Merced, Sonora and San Juan markets with a local guide: tacos, regional specialties, grasshoppers and mezcal, and how everyday food shapes Mexico City.', place:'Museo de la Ciudad de México, José María Pino Suárez 30, Centro Histórico, Ciudad de México', whatsapp:'5216861184871',
+   {s:'10:00', e:'14:00', title:'Taste Through Mexico City’s Three Iconic Markets', host:'Hosted by Trippers Mx · Airbnb Experience · 4 hours', note:'Walk La Merced, Sonora and San Juan markets with a local guide: tacos, regional specialties, grasshoppers and mezcal, and how everyday food shapes Mexico City.', place:'Museo de la Ciudad de México, José María Pino Suárez 30, Centro Histórico, Ciudad de México', link:['tacos/','🌮 Taco Field Guide ↗'], whatsapp:'5216861184871',
      facts:{
        'Meeting point':'Main door of the Museo de la Ciudad de México, José María Pino Suárez 30, Centro Histórico. They wait 15 minutes at most, then leave by public transit, and it is very hard to catch up once the tour has started.',
        'How to get there':['Ask the Uber for “Museo de la Ciudad de México, Col. Centro” (or José María Pino Suárez 30, Centro Histórico)','Don’t go inside the museum: wait at the main door on Pino Suárez street','Traffic can be very bad, so leave plenty of time and arrive on time'],
@@ -632,6 +633,7 @@ function itemHTML(it, idx){
   if (placeQ) actions += `<button class="btn ghost" data-map="${esc(placeQ)}">Map</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ(placeQ)}">Directions ↗</a>`;
   if (it.walk) actions += `<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${mapsQ(HOTEL)}&destination=${mapsQ(it.walk)}&travelmode=walking">Walking route ↗</a>`;
   if (it.track) actions += `<a class="btn ghost" target="_blank" rel="noopener" href="https://www.flightaware.com/live/flight/${it.track}">Track flight ↗</a>`;
+  if (it.link) actions += `<a class="btn" target="_blank" rel="noopener" href="${esc(it.link[0])}">${esc(it.link[1])}</a>`;
   if (it.whatsapp) actions += `<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${it.whatsapp}">WhatsApp host ↗</a>`;
   let facts = '';
   if (it.facts){
@@ -688,7 +690,7 @@ function render(force){
   al.querySelectorAll('.item').forEach(el=>el.classList.remove('done'));
 
   // chips: same order as the page
-  const chips = [...today, ...future].map(x=>`<a class="chip day${x.d.date===now.date?' today':''}" data-date="${x.d.date}" style="--c:${DAY_COLORS[x.n-1]}" href="#d-${x.d.date}">${x.d.weekday.slice(0,3)} ${x.d.date.slice(8)} <span>· ${DAY_TAGS[x.n-1]}</span></a>`).join('')
+  const chips = `<a class="chip" href="tacos/" target="_blank" rel="noopener">🌮 Taco guide ↗</a>` + [...today, ...future].map(x=>`<a class="chip day${x.d.date===now.date?' today':''}" data-date="${x.d.date}" style="--c:${DAY_COLORS[x.n-1]}" href="#d-${x.d.date}">${x.d.weekday.slice(0,3)} ${x.d.date.slice(8)} <span>· ${DAY_TAGS[x.n-1]}</span></a>`).join('')
     + (past.length ? `<a class="chip past" href="#archive">Archive (${past.length})</a>` : '')
     + `<a class="chip" href="#info">Flights &amp; hotel</a>`
     + `<a class="chip" href="#general">General</a>`;
